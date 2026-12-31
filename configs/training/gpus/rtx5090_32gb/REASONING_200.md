@@ -29,7 +29,7 @@ supervision improves accuracy or prevents loops.
 
 ```bash
 cd /workspace/Workflow-Aware-Agent-Distillation
-git pull --ff-only origin sft/weighted-token-ce
+git pull --ff-only origin phase1/weighted-token-ce
 bash cloud/vast/rtx5090/run-reasoning-loss.sh
 ```
 

@@ -33,14 +33,14 @@ for the chosen weights; alpha=1 recovers weighted means over content groups.
 From an existing clone on the server:
 
 ```bash
-git pull --ff-only origin sft/weighted-token-ce
+git pull --ff-only origin phase1/weighted-token-ce
 bash cloud/vast/rtx5090/run-group-loss.sh
 ```
 
 On a new server:
 
 ```bash
-git clone --branch sft/weighted-token-ce https://github.com/hqcfmlno1/Workflow-Aware-Agent-Distillation.git
+git clone --branch phase1/weighted-token-ce https://github.com/hqcfmlno1/student-aware-coding-agent-distillation.git
 cd Workflow-Aware-Agent-Distillation
 bash cloud/vast/rtx5090/run-group-loss.sh
 ```

@@ -10,7 +10,7 @@ Dùng lại venv/token HF/cache của phiên train 5090. Dừng training trướ
 
 ```bash
 cd /workspace/Workflow-Aware-Agent-Distillation
-git pull --ff-only origin sft/weighted-token-ce
+git pull --ff-only origin phase1/weighted-token-ce
 bash cloud/vast/rtx5090/validate-checkpoints.sh --plan-only
 ```
 

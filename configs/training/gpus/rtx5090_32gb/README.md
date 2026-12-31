@@ -97,7 +97,7 @@ server directly from HF. An HF token with read access to the private dataset
 and write access for checkpoint backup is required.
 
 ```bash
-git clone --branch sft/weighted-token-ce https://github.com/hqcfmlno1/Workflow-Aware-Agent-Distillation.git
+git clone --branch phase1/weighted-token-ce https://github.com/hqcfmlno1/student-aware-coding-agent-distillation.git
 cd Workflow-Aware-Agent-Distillation
 bash cloud/vast/rtx5090/bootstrap.sh
 ```
