@@ -2791,7 +2791,7 @@ wheels = [
 ]
 
 [[package]]
-name = "workflow-aware-agent-distillation"
+name = "student-aware-coding-agent-distillation"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [

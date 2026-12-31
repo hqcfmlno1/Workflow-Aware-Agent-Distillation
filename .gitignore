@@ -33,3 +33,9 @@ docs/superpowers/
 
 # Personal study notes
 /notes/qlora-sft-review.md
+
+# Local experiments (directory or worktree link)
+/draft
+
+# Local project handoff snapshot
+/snapshot/

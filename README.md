@@ -1,4 +1,8 @@
-# Workflow-Aware-Agent-Distillation
+# Student-Aware-Coding-Agent-Distillation
+
+Research code for student-aware distillation of interactive coding agents.
+The project combines fully offline behavior preservation with on-policy
+student-state intervention.
 
 Baseline **Action-focused SFT** cho student **Qwen3.5-4B**, dùng successful
 trajectories của teacher **Qwen3.8-27B Thinking** từ **NVIDIA Open-SWE-Traces
@@ -27,12 +31,13 @@ bình đều theo trajectory. Mục tiêu evaluation là **SWE-bench Verified**.
 
 ```text
 configs/                    # Manifest nguồn, bộ lọc, cấu hình thí nghiệm
+benchmarks/
+  swe_bench_verified/       # Export LoRA, serve base FP16, chạy agent và chấm patch
 scripts/
   train.py                  # Entrypoint refactor: preflight / launch / worker
   data/                     # Chuẩn bị dữ liệu và lịch chọn trajectory trên CPU
   training/                 # Pilot, tải checkpoint và launcher tương thích lịch sử
   cloud/                    # Launcher và phục hồi Kaggle
-  evaluation/               # Dành cho entrypoint evaluation
 src/workflow_distillation/
   training/                 # Pipeline refactor: config/data/model/engine/checkpoint
   *.py                      # Primitive dùng chung và implementation lịch sử đã pin hash
@@ -89,5 +94,6 @@ collector đã được gỡ vì không còn dùng. Các phiên bản cũ vẫn 
 OmniCode task keys phục vụ chống trùng vẫn được giữ.
 
 Xem thêm [scripts](scripts/README.md), [output](outputs/README.md),
+[benchmark SWE-bench Verified](benchmarks/swe_bench_verified/README.md),
 [thiết kế loss](docs/action_focused_sft_loss_design.md) và
 [pipeline chuẩn bị ban đầu](docs/action_focused_sft_phase1.md).
