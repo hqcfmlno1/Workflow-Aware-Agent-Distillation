@@ -15,8 +15,8 @@ import numpy as np
 
 from student_aware_distillation.epoch_data import sha256_file
 from student_aware_distillation.lora_sft.metacurate import load_corpus
-from student_aware_distillation.span_anchor.span_cache import NAMES, ScoreStore, atomic_json, sample_hash
-from student_aware_distillation.span_anchor.span_step_mask import project_cached_record
+from student_aware_distillation.methods.phase1.span_anchor.span_cache import NAMES, ScoreStore, atomic_json, sample_hash
+from student_aware_distillation.methods.phase1.span_anchor.span_step_mask import project_cached_record
 
 ROOT = Path(__file__).resolve().parents[2]
 

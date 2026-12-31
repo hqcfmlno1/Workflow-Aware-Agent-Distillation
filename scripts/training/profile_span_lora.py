@@ -9,9 +9,9 @@ from pathlib import Path
 import numpy as np
 
 from student_aware_distillation.lora_sft.config import RunConfig
-from student_aware_distillation.span_anchor.span_cache import atomic_json
-from student_aware_distillation.span_anchor.span_cached_scoring import PrefixScorer
-from student_aware_distillation.span_anchor.span_scoring import build_reference, score_turn
+from student_aware_distillation.methods.phase1.span_anchor.span_cache import atomic_json
+from student_aware_distillation.methods.phase1.span_anchor.span_cached_scoring import PrefixScorer
+from student_aware_distillation.methods.phase1.span_anchor.span_scoring import build_reference, score_turn
 
 
 def main():

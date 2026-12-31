@@ -12,10 +12,10 @@ subsets of [SWE-bench Verified](https://huggingface.co/datasets/princeton-nlp/SW
 | --- | --- | --- |
 | Base | The original Qwen3.5-4B checkpoint serves as the evaluation baseline. | [Pinned base model and evaluation settings](configs/evaluation/verified10_bf16_triplet.json) |
 | Action-focused SFT | Weights reasoning, content, tool actions, and submission tokens by `1.0`, `0.75`, `1.5`, and `2.0`, respectively. Each trajectory contributes equally after token-loss normalization. | [Loss design](docs/action_focused_sft_loss_design.md) and [training guide](docs/training.md) |
-| Vanilla LoRA | Gives all supervised assistant tokens equal weight within each trajectory. | [Implementation](src/student_aware_distillation/vanilla_sft/) and [MetaCurate runbook](configs/training/gpus/rtx5090_32gb/METACURATE_BF16.md) |
-| Span-anchor | Scores reasoning spans by their effect on predicting the next teacher action. Training combines span-weighted cross-entropy with a target-token anchor to the frozen base. | [Implementation](src/student_aware_distillation/span_anchor/) and [runbook](configs/training/gpus/rtx5090_32gb/METACURATE_SPAN_ANCHOR.md) |
+| Vanilla LoRA | Gives all supervised assistant tokens equal weight within each trajectory. | [Implementation](src/student_aware_distillation/methods/phase1/vanilla_sft/) and [MetaCurate runbook](configs/training/gpus/rtx5090_32gb/METACURATE_BF16.md) |
+| Span-anchor | Scores reasoning spans by their effect on predicting the next teacher action. Training combines span-weighted cross-entropy with a target-token anchor to the frozen base. | [Implementation](src/student_aware_distillation/methods/phase1/span_anchor/) and [runbook](configs/training/gpus/rtx5090_32gb/METACURATE_SPAN_ANCHOR.md) |
 | Span-anchor with step masking | Keeps flagged assistant steps in context while excluding their tokens from both training losses. | [Step review policy](docs/research/deepseek1180_llm_step_masking_2026-11-07.md) and [training guide](docs/research/span_anchor_stepmask_training_2026-11-07.md) |
-| CoReD | Trains a council of LoRA experts, uses their predictions to weight reasoning supervision, merges the expert updates with TIES, and trains a student adapter on the merged base. | [Method and stage commands](src/student_aware_distillation/cored/README.md) |
+| CoReD | Trains a council of LoRA experts, uses their predictions to weight reasoning supervision, merges the expert updates with TIES, and trains a student adapter on the merged base. | [Method and stage commands](src/student_aware_distillation/methods/phase1/cored/README.md) |
 
 The original Action-focused SFT pipeline uses successful Qwen3.8-27B Thinking
 runs from NVIDIA Open-SWE-Traces v1.2 with mini-SWE-agent. The MetaCurate
@@ -45,9 +45,9 @@ dependencies:
 
 ```bash
 uv sync --extra data
-uv run python -m student_aware_distillation.vanilla_sft --help
-uv run python -m student_aware_distillation.span_anchor --help
-uv run --extra data --extra train python -m student_aware_distillation.cored --help
+uv run python -m student_aware_distillation.methods.phase1.vanilla_sft --help
+uv run python -m student_aware_distillation.methods.phase1.span_anchor --help
+uv run --extra data --extra train python -m student_aware_distillation.methods.phase1.cored --help
 ```
 
 Use the method runbooks for the exact model revision, input preparation, GPU

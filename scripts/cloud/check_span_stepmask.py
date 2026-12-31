@@ -9,8 +9,8 @@ from pathlib import Path
 from student_aware_distillation.epoch_data import sha256_file
 from student_aware_distillation.lora_sft.config import RunConfig
 from student_aware_distillation.lora_sft.metacurate import load_corpus
-from student_aware_distillation.span_anchor.span_cache import SpanDataset, load_sidecar
-from student_aware_distillation.span_anchor.span_cached_scoring import reference_identity
+from student_aware_distillation.methods.phase1.span_anchor.span_cache import SpanDataset, load_sidecar
+from student_aware_distillation.methods.phase1.span_anchor.span_cached_scoring import reference_identity
 
 ROOT = Path(__file__).resolve().parents[2]
 

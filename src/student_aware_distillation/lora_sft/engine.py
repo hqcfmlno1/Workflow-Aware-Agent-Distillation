@@ -39,7 +39,7 @@ def trajectory_loss(state, record, config, device, *, return_metrics=False):
     coefficients = None
     denominator = record["denominator"]
     if config.loss_normalization == "vanilla":
-        from student_aware_distillation.vanilla_sft.loss import loss_parameters
+        from student_aware_distillation.methods.phase1.vanilla_sft.loss import loss_parameters
 
         coefficients, denominator = loss_parameters(record["groups"])
     elif config.loss_normalization == "token_group":
@@ -58,7 +58,7 @@ def trajectory_loss(state, record, config, device, *, return_metrics=False):
         with activation_context(config.activation_storage, config.gpu_budget_bytes):
             hidden = state.decoder(input_ids=ids, use_cache=False).last_hidden_state
         if config.loss_normalization == "offline_span_anchor":
-            from student_aware_distillation.span_anchor.span_loss import chunked_span_loss
+            from student_aware_distillation.methods.phase1.span_anchor.span_loss import chunked_span_loss
 
             loss, metrics = chunked_span_loss(
                 hidden,

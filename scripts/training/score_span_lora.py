@@ -14,14 +14,14 @@ import numpy as np
 from student_aware_distillation.epoch_data import sha256_file
 from student_aware_distillation.lora_sft.config import RunConfig
 from student_aware_distillation.lora_sft.metacurate import load_corpus
-from student_aware_distillation.span_anchor.span_cache import ScoreStore, atomic_json
-from student_aware_distillation.span_anchor.span_cached_scoring import (
+from student_aware_distillation.methods.phase1.span_anchor.span_cache import ScoreStore, atomic_json
+from student_aware_distillation.methods.phase1.span_anchor.span_cached_scoring import (
     PrefixScorer,
     reference_identity,
     reference_source,
 )
-from student_aware_distillation.span_anchor.span_data import token_weights
-from student_aware_distillation.span_anchor.span_scoring import (
+from student_aware_distillation.methods.phase1.span_anchor.span_data import token_weights
+from student_aware_distillation.methods.phase1.span_anchor.span_scoring import (
     build_reference,
     cache_reference,
     score_turn,

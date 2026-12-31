@@ -7,8 +7,8 @@ shared by Vanilla and Span-anchor.
 
 | Method | Command | Implementation |
 | --- | --- | --- |
-| Vanilla | `python -m student_aware_distillation.vanilla_sft --help` | [Assistant-token cross-entropy](../vanilla_sft/loss.py) |
-| Span-anchor | `python -m student_aware_distillation.span_anchor --help` | [Span loss](../span_anchor/span_loss.py), [reference scoring](../span_anchor/span_scoring.py) and [score cache](../span_anchor/span_cache.py) |
+| Vanilla | `python -m student_aware_distillation.methods.phase1.vanilla_sft --help` | [Assistant-token cross-entropy](../../methods/phase1/vanilla_sft/loss.py) |
+| Span-anchor | `python -m student_aware_distillation.methods.phase1.span_anchor --help` | [Span loss](../../methods/phase1/span_anchor/span_loss.py), [reference scoring](../../methods/phase1/span_anchor/span_scoring.py) and [score cache](../../methods/phase1/span_anchor/span_cache.py) |
 | Other LoRA profiles | `python -m student_aware_distillation.lora_sft --help` | [Shared group loss](loss.py) |
 
 The method commands require an explicit `--config` and check that its

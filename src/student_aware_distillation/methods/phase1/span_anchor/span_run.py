@@ -11,7 +11,7 @@ from pathlib import Path
 
 from student_aware_distillation.epoch_data import sha256_file
 from student_aware_distillation.lora_sft.checkpoints import CheckpointManager
-from student_aware_distillation.span_anchor.span_cache import atomic_json
+from student_aware_distillation.methods.phase1.span_anchor.span_cache import atomic_json
 
 
 class EpochPublisher:

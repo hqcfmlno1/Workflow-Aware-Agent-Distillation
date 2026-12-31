@@ -4,7 +4,7 @@ import math
 from dataclasses import asdict, dataclass
 
 from student_aware_distillation.training.config import MODEL, REVISION
-from student_aware_distillation.vanilla_sft.loss import ASSISTANT_WEIGHTS
+from student_aware_distillation.methods.phase1.vanilla_sft.loss import ASSISTANT_WEIGHTS
 
 WEIGHTS = (0.0, 1.0, 0.75, 1.5, 2.0)
 

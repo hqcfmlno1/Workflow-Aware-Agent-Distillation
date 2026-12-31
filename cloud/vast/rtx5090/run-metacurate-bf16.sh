@@ -64,7 +64,7 @@ if [[ -e "$TASK_OUTPUT/STOP" ]]; then
     printf 'STOP exists: remove it explicitly when ready to continue this run.\n' >&2
     exit 1
 fi
-"$TASK_VENV/bin/python" -m student_aware_distillation.vanilla_sft --mode preflight "${TASK_COMMON[@]}"
+"$TASK_VENV/bin/python" -m student_aware_distillation.methods.phase1.vanilla_sft --mode preflight "${TASK_COMMON[@]}"
 if (( TASK_CHECK )); then exit 0; fi
 # Admit exactly this corpus/config/software/GPU. This loads no model weights.
 # Reuse a matching pilot after stopping/restarting the same instance.
@@ -79,10 +79,10 @@ identity = prepare(config, Path(sys.argv[3]), Path(sys.argv[2]))[-1]
 validate_pilot(json.loads(Path(sys.argv[4]).read_text()), identity, gpu_audit(config))
 PY
 then
-    "$TASK_VENV/bin/python" -u -m student_aware_distillation.vanilla_sft --mode pilot "${TASK_COMMON[@]}"
+    "$TASK_VENV/bin/python" -u -m student_aware_distillation.methods.phase1.vanilla_sft --mode pilot "${TASK_COMMON[@]}"
 fi
 if [[ "${SFT5090_FOREGROUND:-0}" == 1 ]]; then
     # For a supervisor-owned session. CLI validates an existing private Hub repo.
-    exec "$TASK_VENV/bin/python" -u -m student_aware_distillation.vanilla_sft --mode train "${TASK_TRAIN[@]}"
+    exec "$TASK_VENV/bin/python" -u -m student_aware_distillation.methods.phase1.vanilla_sft --mode train "${TASK_TRAIN[@]}"
 fi
 exec "$TASK_VENV/bin/python" -m student_aware_distillation.lora_sft.launch "${TASK_TRAIN[@]}"

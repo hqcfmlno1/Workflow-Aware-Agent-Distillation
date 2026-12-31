@@ -10,7 +10,7 @@ from pathlib import Path
 
 from student_aware_distillation.epoch_data import EpochDataset, sha256_file
 from student_aware_distillation.lora_sft.metacurate import load_corpus
-from student_aware_distillation.span_anchor.span_data import SCORING_VERSION, UPSTREAM_REVISION
+from student_aware_distillation.methods.phase1.span_anchor.span_data import SCORING_VERSION, UPSTREAM_REVISION
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -26,7 +26,7 @@ def initialize(index, tokenizer, tools, output):
 
 def export(item):
     from scripts.data.prepare_action_focused_sft import normalize
-    from student_aware_distillation.span_anchor.span_data import prepare_record
+    from student_aware_distillation.methods.phase1.span_anchor.span_data import prepare_record
 
     i, row = item
     sample = DATASET.record(i)

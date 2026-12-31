@@ -55,7 +55,7 @@ if (( ! TASK_CHECK )); then
         printf 'Existing run: use --resume latest/hub or a fresh output.\n' >&2; exit 1
     fi
 fi
-"$TASK_VENV/bin/python" -m student_aware_distillation.span_anchor --mode preflight "${TASK_COMMON[@]}"
+"$TASK_VENV/bin/python" -m student_aware_distillation.methods.phase1.span_anchor --mode preflight "${TASK_COMMON[@]}"
 if (( TASK_CHECK )); then exit 0; fi
 exec "$TASK_VENV/bin/python" -m student_aware_distillation.lora_sft.launch \
     "${TASK_TRAIN[@]}" "${TASK_PUBLISH[@]}"

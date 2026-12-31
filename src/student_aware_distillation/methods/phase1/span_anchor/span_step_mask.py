@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from student_aware_distillation.span_anchor.span_cache import NAMES, validate_arrays
+from student_aware_distillation.methods.phase1.span_anchor.span_cache import NAMES, validate_arrays
 
 
 def project_cached_record(original, masked, arrays):

@@ -83,8 +83,8 @@ def prepare(config, index, selection_path=None, span_sidecar=None):
     if config.loss_normalization == "offline_span_anchor":
         if span_sidecar is None:
             raise ValueError("The span objective requires a complete --span-sidecar")
-        from student_aware_distillation.span_anchor.span_cache import SpanDataset, load_sidecar
-        from student_aware_distillation.span_anchor.span_cached_scoring import reference_identity
+        from student_aware_distillation.methods.phase1.span_anchor.span_cache import SpanDataset, load_sidecar
+        from student_aware_distillation.methods.phase1.span_anchor.span_cached_scoring import reference_identity
 
         sidecar_path = Path(span_sidecar)
         sidecar_manifest = json.loads((sidecar_path / "index.json").read_text())
@@ -406,7 +406,7 @@ def execute(args, config, dataset, train, validation, batches, identity, pinned,
                 pinned_steps=pinned,
             )
             if config.loss_normalization == "offline_span_anchor":
-                from student_aware_distillation.span_anchor.span_run import EpochPublisher
+                from student_aware_distillation.methods.phase1.span_anchor.span_run import EpochPublisher
 
                 publisher = EpochPublisher(publisher, pinned, args.output)
             info = publisher.validate()
@@ -433,7 +433,7 @@ def execute(args, config, dataset, train, validation, batches, identity, pinned,
         scheduler = make_scheduler(state.optimizer, config, len(batches))
         manager_class = CheckpointManager
         if config.loss_normalization == "offline_span_anchor":
-            from student_aware_distillation.span_anchor.span_run import SpanCheckpointManager
+            from student_aware_distillation.methods.phase1.span_anchor.span_run import SpanCheckpointManager
 
             manager_class = SpanCheckpointManager
         manager = manager_class(
@@ -462,7 +462,7 @@ def execute(args, config, dataset, train, validation, batches, identity, pinned,
             )
             validate_cursor(batches, progress)
             if config.loss_normalization == "offline_span_anchor":
-                from student_aware_distillation.span_anchor.span_run import (
+                from student_aware_distillation.methods.phase1.span_anchor.span_run import (
                     recover_events,
                     restore_checkpoint_logs,
                 )
