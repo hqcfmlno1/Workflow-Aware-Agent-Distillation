@@ -10,7 +10,7 @@ import tarfile
 from pathlib import Path
 
 from scripts.cloud.check_span_stepmask import audit
-from workflow_distillation.epoch_data import sha256_file
+from student_aware_distillation.epoch_data import sha256_file
 
 ROOT = Path(__file__).resolve().parents[2]
 

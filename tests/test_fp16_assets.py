@@ -5,7 +5,7 @@ import pytest
 
 
 def test_asset_receipt_matches_selection_and_all_local_payloads():
-    from workflow_distillation.lora_fp16.assets import verify_assets
+    from student_aware_distillation.lora_fp16.assets import verify_assets
 
     receipt = json.loads(Path("configs/training/gpus/rtx5090_32gb/data.json").read_text())
     selection = json.loads(Path("configs/training/gpus/rtx5090_32gb/selection.json").read_text())
@@ -19,7 +19,7 @@ def test_asset_receipt_matches_selection_and_all_local_payloads():
 
 
 def test_asset_verification_rejects_partial_download(tmp_path):
-    from workflow_distillation.lora_fp16.assets import verify_assets
+    from student_aware_distillation.lora_fp16.assets import verify_assets
 
     (tmp_path / "index.json").write_text("{}")
     with pytest.raises(ValueError):
@@ -27,8 +27,8 @@ def test_asset_verification_rejects_partial_download(tmp_path):
 
 
 def test_download_cache_string_is_verified_before_atomic_copy(tmp_path):
-    from workflow_distillation.epoch_data import sha256_file
-    from workflow_distillation.lora_fp16.assets import copy_verified
+    from student_aware_distillation.epoch_data import sha256_file
+    from student_aware_distillation.lora_fp16.assets import copy_verified
 
     cached = tmp_path / "cached"
     cached.write_bytes(b"pinned tokens")

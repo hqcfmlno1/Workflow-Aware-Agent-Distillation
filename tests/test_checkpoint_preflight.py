@@ -3,7 +3,7 @@
 import pytest
 
 from scripts.cloud.checkpoint_preflight import find_index
-from workflow_distillation.epoch_data import sha256_file
+from student_aware_distillation.epoch_data import sha256_file
 
 
 def test_preflight_finds_new_kaggle_mount_and_checks_expected_index(tmp_path):

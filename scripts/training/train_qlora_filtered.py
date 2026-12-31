@@ -23,7 +23,7 @@ def main():
     spec.loader.exec_module(trainer)
     configure_trainer(trainer, plan, entrypoint=__file__)
     # Fail on changed packages/config/math before allocating model weights.
-    source = root / "src/workflow_distillation"
+    source = root / "src/student_aware_distillation"
     trainer.training_identity(
         __file__, model=trainer.MODEL, revision=trainer.REVISION,
         records_sha256=plan["source_index_sha256"],

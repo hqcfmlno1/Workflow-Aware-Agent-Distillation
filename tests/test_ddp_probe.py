@@ -2,7 +2,7 @@
 
 import pytest
 
-from workflow_distillation import ddp_probe as probe
+from student_aware_distillation import ddp_probe as probe
 
 
 def records():

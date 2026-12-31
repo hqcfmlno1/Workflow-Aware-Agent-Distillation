@@ -12,15 +12,15 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "cloud/kaggle/recovery"))
 
-from workflow_distillation.epoch_data import sha256_file  # noqa: E402
-from workflow_distillation.epoch_training import run_logged_process, validate_progress  # noqa: E402
-from workflow_distillation.training_checkpoints import (  # noqa: E402
+from student_aware_distillation.epoch_data import sha256_file  # noqa: E402
+from student_aware_distillation.epoch_training import run_logged_process, validate_progress  # noqa: E402
+from student_aware_distillation.training_checkpoints import (  # noqa: E402
     HuggingFacePublisher,
     _manifest,
     checkpoint_arguments,
     validate_checkpoint_arguments,
 )
-from workflow_distillation.vast_microbatch import (  # noqa: E402
+from student_aware_distillation.vast_microbatch import (  # noqa: E402
     batch_schedule,
     migration_manager,
     transition_identity,

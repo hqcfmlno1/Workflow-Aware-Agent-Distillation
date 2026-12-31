@@ -6,7 +6,7 @@ import pytest
 
 
 def test_schedule_keeps_consumed_prefix_and_only_batches_remaining_samples_by_four():
-    from workflow_distillation.vast_microbatch import batch_schedule
+    from student_aware_distillation.vast_microbatch import batch_schedule
 
     schedule = batch_schedule(
         4000, {"global_step": 700, "next_batch": 700, "samples_consumed": 1400}
@@ -29,7 +29,7 @@ def test_schedule_keeps_consumed_prefix_and_only_batches_remaining_samples_by_fo
     ],
 )
 def test_schedule_rejects_invalid_parent_cursor(progress):
-    from workflow_distillation.vast_microbatch import batch_schedule
+    from student_aware_distillation.vast_microbatch import batch_schedule
 
     with pytest.raises(ValueError):
         batch_schedule(14, progress)
@@ -38,8 +38,8 @@ def test_schedule_rejects_invalid_parent_cursor(progress):
 def test_padded_batch_loss_matches_equal_trajectory_mean_and_gradients():
     import torch
 
-    from workflow_distillation.vast_microbatch import batch_hidden_loss
-    from workflow_distillation.weighted_sft_loss import weighted_logits_loss
+    from student_aware_distillation.vast_microbatch import batch_hidden_loss
+    from student_aware_distillation.weighted_sft_loss import weighted_logits_loss
 
     torch.manual_seed(32)
     hidden = torch.randn(2, 7, 3, requires_grad=True)
@@ -58,7 +58,7 @@ def test_padded_batch_loss_matches_equal_trajectory_mean_and_gradients():
 
 
 def test_transition_identity_changes_batch_size_and_pins_parent(tmp_path):
-    from workflow_distillation.vast_microbatch import transition_identity
+    from student_aware_distillation.vast_microbatch import transition_identity
 
     parent = {
         "complete": True,
@@ -94,9 +94,9 @@ def test_exact_parent_restores_state_and_child_resume_is_strict(tmp_path):
     import torch
     from test_filtered_continuation import make_training, update
 
-    from workflow_distillation.epoch_data import sha256_file
-    from workflow_distillation.training_checkpoints import CheckpointManager, _manifest
-    from workflow_distillation.vast_microbatch import migration_manager
+    from student_aware_distillation.epoch_data import sha256_file
+    from student_aware_distillation.training_checkpoints import CheckpointManager, _manifest
+    from student_aware_distillation.vast_microbatch import migration_manager
 
     old = {"stage": "batch-two"}
     new = {"stage": "batch-four"}

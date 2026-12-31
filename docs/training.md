@@ -1,14 +1,14 @@
 # Review và chạy QLoRA
 
 Luồng refactor tại local bắt đầu ở [`scripts/train.py`](../scripts/train.py),
-đi vào [`training/cli.py`](../src/workflow_distillation/training/cli.py), rồi
-[`training/engine.py`](../src/workflow_distillation/training/engine.py).
+đi vào [`training/cli.py`](../src/student_aware_distillation/training/cli.py), rồi
+[`training/engine.py`](../src/student_aware_distillation/training/engine.py).
 Code này chưa được triển khai lên server và chưa pilot QLoRA trên CUDA.
 Các launcher mà phiên remote hiện có đã dùng vẫn được giữ nguyên.
 
 ## Bản đồ đọc code
 
-Đọc theo thứ tự sau; đường dẫn module tính từ `src/workflow_distillation/`.
+Đọc theo thứ tự sau; đường dẫn module tính từ `src/student_aware_distillation/`.
 
 | Thứ tự | File | Nội dung cần review |
 | --- | --- | --- |
@@ -170,7 +170,7 @@ atomic HF migration/retention/rollback và watchdog ownership.
 
 ```bash
 .venv/bin/python -m pytest -q
-.venv/bin/ruff check src/workflow_distillation/training scripts/train.py tests/test_training_*.py
+.venv/bin/ruff check src/student_aware_distillation/training scripts/train.py tests/test_training_*.py
 git diff --check
 ```
 

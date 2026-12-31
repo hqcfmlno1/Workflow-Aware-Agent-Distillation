@@ -14,10 +14,10 @@ batch4 = importlib.util.module_from_spec(spec)
 sys.modules[spec.name] = batch4
 spec.loader.exec_module(batch4)
 
-from workflow_distillation.diverse_continuation import fingerprint  # noqa: E402
-from workflow_distillation.epoch_data import EpochDataset  # noqa: E402
-from workflow_distillation.vast_existing_child import existing_child_binding  # noqa: E402
-from workflow_distillation.vast_pool_continuation import (  # noqa: E402
+from student_aware_distillation.diverse_continuation import fingerprint  # noqa: E402
+from student_aware_distillation.epoch_data import EpochDataset  # noqa: E402
+from student_aware_distillation.vast_existing_child import existing_child_binding  # noqa: E402
+from student_aware_distillation.vast_pool_continuation import (  # noqa: E402
     build_pool_plan,
     extension_identity,
     manifest_digest,

@@ -9,7 +9,7 @@ import pytest
 def test_cli_help_is_cpu_safe_and_never_imports_historical_launchers():
     code = """
 import sys
-from workflow_distillation.training.cli import parser
+from student_aware_distillation.training.cli import parser
 parser().parse_args(['--help'])
 """
     result = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True)
@@ -19,7 +19,7 @@ parser().parse_args(['--help'])
     # Import the entire CLI without torch, PEFT, BNB or cloud recovery side effects.
     code = """
 import sys
-from workflow_distillation.training import cli, engine, model
+from student_aware_distillation.training import cli, engine, model
 assert 'torch' not in sys.modules
 assert 'bitsandbytes' not in sys.modules
 assert 'filtered_continuation' not in sys.modules
@@ -30,7 +30,7 @@ assert not any('vast_original' in name for name in sys.modules)
 
 
 def test_one_entrypoint_preserves_all_worker_arguments_and_explicit_stop(tmp_path):
-    from workflow_distillation.training.cli import parser, worker_command
+    from student_aware_distillation.training.cli import parser, worker_command
 
     arguments = [
         "--index",
@@ -60,7 +60,7 @@ def test_one_entrypoint_preserves_all_worker_arguments_and_explicit_stop(tmp_pat
     assert "--max_restarts=0" in command
     assert command[command.index("--tee") + 1] == "3"
     with pytest.raises(ValueError):
-        from workflow_distillation.training.cli import validate_args
+        from student_aware_distillation.training.cli import validate_args
 
         args.stop_at_step = -1
         validate_args(args)
@@ -70,13 +70,13 @@ def test_preflight_verifies_real_pool_and_pinned_parent_without_model_load(tmp_p
     import numpy as np
     from test_diverse_continuation import source_files
 
-    from workflow_distillation.diverse_continuation import build_plan, fingerprint
-    from workflow_distillation.epoch_data import sha256_file
-    from workflow_distillation.training.cli import parser, prepare
-    from workflow_distillation.training.compatibility import source_hashes
-    from workflow_distillation.training.config import MODEL, REVISION, Experiment, load_profile
-    from workflow_distillation.training.identity import package_versions
-    from workflow_distillation.vast_pool_continuation import build_pool_plan
+    from student_aware_distillation.diverse_continuation import build_plan, fingerprint
+    from student_aware_distillation.epoch_data import sha256_file
+    from student_aware_distillation.training.cli import parser, prepare
+    from student_aware_distillation.training.compatibility import source_hashes
+    from student_aware_distillation.training.config import MODEL, REVISION, Experiment, load_profile
+    from student_aware_distillation.training.identity import package_versions
+    from student_aware_distillation.vast_pool_continuation import build_pool_plan
 
     index, source = source_files(tmp_path)
     meta = json.loads(index.read_text())
@@ -110,7 +110,7 @@ def test_preflight_verifies_real_pool_and_pinned_parent_without_model_load(tmp_p
         "packages": package_versions(),
         "script_sha256": hashes["scripts/training/gpus/rtx4080_32gb/train.py"],
         "math_sources": {
-            n: hashes["src/workflow_distillation/" + n]
+            n: hashes["src/student_aware_distillation/" + n]
             for n in (
                 "optimized_qlora.py",
                 "weighted_sft_loss.py",
@@ -186,7 +186,7 @@ def test_preflight_verifies_real_pool_and_pinned_parent_without_model_load(tmp_p
     import copy
     import shutil
 
-    from workflow_distillation.training import identity
+    from student_aware_distillation.training import identity
 
     child = tmp_path / "child" / parent.name
     shutil.copytree(parent, child)
@@ -210,7 +210,7 @@ def test_preflight_verifies_real_pool_and_pinned_parent_without_model_load(tmp_p
 
 
 def test_stop_at_step_saves_only_completed_optimizer_boundaries(tmp_path):
-    from workflow_distillation.training.engine import execute_loop
+    from student_aware_distillation.training.engine import execute_loop
 
     saved, events = [], []
     progress = {"global_step": 2, "next_batch": 2, "samples_consumed": 4}
@@ -231,7 +231,7 @@ def test_stop_at_step_saves_only_completed_optimizer_boundaries(tmp_path):
 
 
 def test_output_reuse_refused_so_old_rank_failures_cannot_poison_monitor(tmp_path):
-    from workflow_distillation.training.cli import ensure_fresh_output
+    from student_aware_distillation.training.cli import ensure_fresh_output
 
     (tmp_path / "rank0.jsonl").write_text('{"event":"failed"}\n')
     with pytest.raises(ValueError, match="fresh output"):

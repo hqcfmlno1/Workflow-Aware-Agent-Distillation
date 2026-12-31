@@ -44,9 +44,9 @@ if [[ ! -x "$TASK_VENV/bin/python" ]]; then
     bash cloud/vast/rtx5090/bootstrap.sh
 fi
 TASK_COMMON=(--config "$TASK_CONFIG" --output "$TASK_OUTPUT" "${TASK_EXTRA[@]}")
-"$TASK_VENV/bin/python" -m workflow_distillation.lora_fp16.assets --with-model
-"$TASK_VENV/bin/python" -m workflow_distillation.lora_fp16 --mode preflight "${TASK_COMMON[@]}"
-"$TASK_VENV/bin/python" -u -m workflow_distillation.lora_fp16 --mode pilot "${TASK_COMMON[@]}"
-exec "$TASK_VENV/bin/python" -m workflow_distillation.lora_fp16.launch \
+"$TASK_VENV/bin/python" -m student_aware_distillation.lora_fp16.assets --with-model
+"$TASK_VENV/bin/python" -m student_aware_distillation.lora_fp16 --mode preflight "${TASK_COMMON[@]}"
+"$TASK_VENV/bin/python" -u -m student_aware_distillation.lora_fp16 --mode pilot "${TASK_COMMON[@]}"
+exec "$TASK_VENV/bin/python" -m student_aware_distillation.lora_fp16.launch \
     "${TASK_COMMON[@]}" "${TASK_TRAIN_ONLY[@]}" \
     --hub-repo "$TASK_HUB_REPO" --hub-prefix "$TASK_HUB_PREFIX"

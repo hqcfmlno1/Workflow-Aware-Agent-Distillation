@@ -18,15 +18,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
-from workflow_distillation.epoch_data import EpochDataset, epoch_batches, sha256_file  # noqa: E402
-from workflow_distillation.epoch_training import (  # noqa: E402
+from student_aware_distillation.epoch_data import EpochDataset, epoch_batches, sha256_file  # noqa: E402
+from student_aware_distillation.epoch_training import (  # noqa: E402
     initial_progress,
     run_epoch_loop,
     run_logged_process,
     validate_progress,
 )
-from workflow_distillation.qlora_runtime import CONFIG, MODEL, REVISION, build_replica  # noqa: E402
-from workflow_distillation.training_checkpoints import (  # noqa: E402
+from student_aware_distillation.qlora_runtime import CONFIG, MODEL, REVISION, build_replica  # noqa: E402
+from student_aware_distillation.training_checkpoints import (  # noqa: E402
     CheckpointManager,
     HuggingFacePublisher,
     StopBudget,
@@ -35,7 +35,7 @@ from workflow_distillation.training_checkpoints import (  # noqa: E402
     training_identity,
     validate_checkpoint_arguments,
 )
-from workflow_distillation.weighted_sft_batches import distributed_slots  # noqa: E402
+from student_aware_distillation.weighted_sft_batches import distributed_slots  # noqa: E402
 
 
 class EventLog:
@@ -68,7 +68,7 @@ def worker(args):
     import torch
     import torch.distributed as dist
 
-    from workflow_distillation.weighted_sft_loss import chunked_hidden_loss
+    from student_aware_distillation.weighted_sft_loss import chunked_hidden_loss
 
     rank = int(os.environ["LOCAL_RANK"])
     if int(os.environ["WORLD_SIZE"]) != 2:
@@ -96,7 +96,7 @@ def worker(args):
         model, ddp, head, parameters, optimizer, scaler = build_replica(rank)
         emit({"event": "model_loaded", "trainable_parameters": sum(p.numel() for p in parameters),
               "load_seconds": time.monotonic() - started})
-        source = ROOT / "src/workflow_distillation"
+        source = ROOT / "src/student_aware_distillation"
         identity = training_identity(
             __file__, model=MODEL, revision=REVISION, records_sha256=sha256_file(args.index),
             settings={"config": CONFIG, "seed": args.seed,

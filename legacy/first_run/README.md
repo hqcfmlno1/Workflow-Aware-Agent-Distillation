@@ -10,7 +10,7 @@ Groups in the inventory:
 - `scripts/training/train_qlora_*.py`, `gpus/rtx4080_32gb/train.py`: historical
   launcher identities.
 - `cloud/kaggle/recovery/`: historical bootstrap, diagnostics and runtime adapters.
-- `src/workflow_distillation/qlora_runtime.py`, `vast_*.py` and the retired
+- `src/student_aware_distillation/qlora_runtime.py`, `vast_*.py` and the retired
   `gpu_profiles/`: historical runtime and continuation identities.
 - `weighted_sft_loss.py`, `weighted_sft_batches.py`, `t4_attention.py`,
   `optimized_qlora.py`, `ddp_probe.py`, `epoch_data.py`, `epoch_training.py`,

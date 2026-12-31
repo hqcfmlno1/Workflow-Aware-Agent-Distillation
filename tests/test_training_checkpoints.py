@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from workflow_distillation import training_checkpoints as checkpoints
+from student_aware_distillation import training_checkpoints as checkpoints
 
 
 def test_save_schedule_counts_completed_updates_and_forces_a_final_save(tmp_path):

@@ -21,6 +21,6 @@ if [[ "${SFT5090_BUILD_CONV1D:-0}" == 1 ]]; then
     "$TASK_VENV/bin/python" -m pip install --no-build-isolation causal-conv1d==1.7.0
 fi
 "$TASK_VENV/bin/python" -c 'from huggingface_hub import get_token, login; login(add_to_git_credential=False) if not get_token() else None'
-"$TASK_VENV/bin/python" -m workflow_distillation.lora_fp16.assets --with-model
-"$TASK_VENV/bin/python" -m workflow_distillation.lora_fp16 --mode preflight
+"$TASK_VENV/bin/python" -m student_aware_distillation.lora_fp16.assets --with-model
+"$TASK_VENV/bin/python" -m student_aware_distillation.lora_fp16 --mode preflight
 printf '\nSetup finished. Pilot next: bash cloud/vast/rtx5090/pilot.sh\n'

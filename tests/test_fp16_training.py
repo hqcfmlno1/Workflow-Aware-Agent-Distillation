@@ -45,9 +45,9 @@ def records():
 
 
 def test_accumulation_matches_uniform_trajectory_mean_including_short_batch():
-    from workflow_distillation.lora_fp16.config import RunConfig
-    from workflow_distillation.lora_fp16.engine import train_update
-    from workflow_distillation.weighted_sft_loss import weighted_logits_loss
+    from student_aware_distillation.lora_fp16.config import RunConfig
+    from student_aware_distillation.lora_fp16.engine import train_update
+    from student_aware_distillation.weighted_sft_loss import weighted_logits_loss
 
     a = tiny_state()
     b = copy.deepcopy(a)
@@ -70,8 +70,8 @@ def test_accumulation_matches_uniform_trajectory_mean_including_short_batch():
 
 
 def test_validation_restores_training_mode_rng_and_does_not_update_weights():
-    from workflow_distillation.lora_fp16.config import RunConfig
-    from workflow_distillation.lora_fp16.engine import evaluate
+    from student_aware_distillation.lora_fp16.config import RunConfig
+    from student_aware_distillation.lora_fp16.engine import evaluate
 
     state = tiny_state()
     state.model.train()
@@ -87,7 +87,7 @@ def test_validation_restores_training_mode_rng_and_does_not_update_weights():
 
 
 def test_schedule_never_accumulates_across_epochs_and_cursor_is_strict():
-    from workflow_distillation.lora_fp16.engine import schedule, validate_cursor
+    from student_aware_distillation.lora_fp16.engine import schedule, validate_cursor
 
     batches = schedule(5, epochs=2, accumulation=4, seed=42)
     assert [len(b) for b in batches] == [4, 1, 4, 1]
@@ -99,7 +99,7 @@ def test_schedule_never_accumulates_across_epochs_and_cursor_is_strict():
 
 
 def test_loop_revalidates_epoch_when_resuming_at_boundary_and_retains_final_save():
-    from workflow_distillation.lora_fp16.engine import run_loop
+    from student_aware_distillation.lora_fp16.engine import run_loop
 
     batches = [[0, 1], [2], [1, 0], [2]]
     validations = []
@@ -121,7 +121,7 @@ def test_loop_revalidates_epoch_when_resuming_at_boundary_and_retains_final_save
 
 
 def test_epoch_checkpoints_survive_recovery_pruning_and_resume_optimizer(tmp_path):
-    from workflow_distillation.lora_fp16.checkpoints import CheckpointManager
+    from student_aware_distillation.lora_fp16.checkpoints import CheckpointManager
 
     state = tiny_state()
     manager = CheckpointManager(tmp_path, {"experiment": "fp16"}, keep_last=2, pinned_steps=[2, 4])
@@ -153,10 +153,10 @@ def test_epoch_checkpoints_survive_recovery_pruning_and_resume_optimizer(tmp_pat
 
 
 def test_interrupted_resume_matches_uninterrupted_dropout_adam_scheduler_and_rng(tmp_path):
-    from workflow_distillation.lora_fp16.cli import make_scheduler
-    from workflow_distillation.lora_fp16.config import RunConfig
-    from workflow_distillation.lora_fp16.engine import train_update
-    from workflow_distillation.training_checkpoints import CheckpointManager
+    from student_aware_distillation.lora_fp16.cli import make_scheduler
+    from student_aware_distillation.lora_fp16.config import RunConfig
+    from student_aware_distillation.lora_fp16.engine import train_update
+    from student_aware_distillation.training_checkpoints import CheckpointManager
 
     def noisy_output(module, arguments, output):
         output.last_hidden_state = torch.nn.functional.dropout(

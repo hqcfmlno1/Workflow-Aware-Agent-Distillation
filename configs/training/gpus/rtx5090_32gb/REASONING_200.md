@@ -28,8 +28,8 @@ supervision improves accuracy or prevents loops.
 ## Run after starting Vast
 
 ```bash
-cd /workspace/Workflow-Aware-Agent-Distillation
-git pull --ff-only origin sft/weighted-token-ce
+cd /workspace/student-aware-coding-agent-distillation
+git pull --ff-only origin phase1/weighted-token-ce
 bash cloud/vast/rtx5090/run-reasoning-loss.sh
 ```
 
@@ -87,7 +87,7 @@ Compare rollout outcomes too, especially hypothesis revision after observations.
 Local checks:
 
 ```bash
-.venv/bin/python -m workflow_distillation.lora_fp16 --mode preflight \
+.venv/bin/python -m student_aware_distillation.lora_fp16 --mode preflight \
   --config configs/training/gpus/rtx5090_32gb/reasoning_200.json \
   --output outputs/validation/reasoning200-preflight
 .venv/bin/python -m pytest -q tests/test_reasoning_loss_launch.py tests/test_fp16_launch.py

@@ -29,7 +29,7 @@ chọn cohort tiếp tục trên Vast. Xem [dữ liệu](../data/README.md) đ�
 
 ## Training và checkpoint
 
-Luồng local mới: `train.py` → `src/workflow_distillation/training/cli.py` →
+Luồng local mới: `train.py` → `src/student_aware_distillation/training/cli.py` →
 `engine.py`, chọn GPU bằng `configs/training/gpus/<GPU>/profile.json`.
 Xem [bản đồ review và migration](../docs/training.md). Bản refactor chưa deploy
 lên server hoặc pilot trên CUDA; nó không tự thay launcher của run remote.

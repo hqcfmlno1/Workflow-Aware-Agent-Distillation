@@ -18,7 +18,7 @@ def fixture():
 
 
 def test_projection_keeps_absolute_target_alignment_and_context():
-    from workflow_distillation.lora_fp16.span_step_mask import project_cached_record
+    from student_aware_distillation.lora_fp16.span_step_mask import project_cached_record
 
     original, masked, arrays = fixture()
     before = copy.deepcopy((original, masked, arrays))
@@ -31,7 +31,7 @@ def test_projection_keeps_absolute_target_alignment_and_context():
 
 @pytest.mark.parametrize("change", ["ids", "group", "unmask", "identity", "empty"])
 def test_projection_rejects_any_change_beyond_removing_target_groups(change):
-    from workflow_distillation.lora_fp16.span_step_mask import project_cached_record
+    from student_aware_distillation.lora_fp16.span_step_mask import project_cached_record
 
     original, masked, arrays = fixture()
     if change == "ids":
@@ -52,8 +52,8 @@ def test_masked_span_objective_excludes_both_terms_and_their_denominators():
     import torch
     import torch.nn.functional as F
 
-    from workflow_distillation.lora_fp16.span_loss import chunked_span_loss
-    from workflow_distillation.lora_fp16.span_step_mask import project_cached_record
+    from student_aware_distillation.lora_fp16.span_loss import chunked_span_loss
+    from student_aware_distillation.lora_fp16.span_step_mask import project_cached_record
 
     original, masked, arrays = fixture()
     projected = project_cached_record(original, masked, arrays)
@@ -90,8 +90,8 @@ def test_explicit_pilot_skip_reaches_model_load_without_creating_fake_report(
 
     import torch
 
-    from workflow_distillation.lora_fp16 import cli, model
-    from workflow_distillation.lora_fp16.config import RunConfig
+    from student_aware_distillation.lora_fp16 import cli, model
+    from student_aware_distillation.lora_fp16.config import RunConfig
 
     class ModelLoadReached(Exception):
         pass

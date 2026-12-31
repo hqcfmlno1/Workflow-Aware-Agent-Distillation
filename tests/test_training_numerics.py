@@ -6,9 +6,9 @@ import torch
 
 
 def test_model_contract_matches_frozen_runtime_and_target_regex():
-    from workflow_distillation.qlora_runtime import CONFIG
-    from workflow_distillation.training.config import LORA_TARGETS, Experiment, load_profile
-    from workflow_distillation.training.model import model_kwargs
+    from student_aware_distillation.qlora_runtime import CONFIG
+    from student_aware_distillation.training.config import LORA_TARGETS, Experiment, load_profile
+    from student_aware_distillation.training.model import model_kwargs
 
     profile = load_profile(Path("configs/training/gpus/t4_16gb/profile.json"))
     actual = Experiment().effective_config(profile)
@@ -25,7 +25,7 @@ def test_model_contract_matches_frozen_runtime_and_target_regex():
 
 @pytest.mark.parametrize("mode", ["cpu", "hybrid"])
 def test_explicit_activation_context_keeps_gradients_without_global_patch(mode):
-    from workflow_distillation.training.activation_storage import activation_context
+    from student_aware_distillation.training.activation_storage import activation_context
 
     original = torch.autograd.graph.save_on_cpu
     torch.manual_seed(42)
@@ -39,9 +39,9 @@ def test_explicit_activation_context_keeps_gradients_without_global_patch(mode):
 
 @pytest.mark.parametrize("size", [1, 2, 3, 4])
 def test_distributed_loss_equals_uniform_trajectory_mean_for_uneven_batches(size):
-    from workflow_distillation.training.loss import batch_loss
-    from workflow_distillation.weighted_sft_batches import distributed_slots
-    from workflow_distillation.weighted_sft_loss import weighted_logits_loss
+    from student_aware_distillation.training.loss import batch_loss
+    from student_aware_distillation.weighted_sft_batches import distributed_slots
+    from student_aware_distillation.weighted_sft_loss import weighted_logits_loss
 
     torch.manual_seed(31)
     hidden = torch.randn(size, 6, 3, requires_grad=True)
@@ -77,7 +77,7 @@ def test_distributed_loss_equals_uniform_trajectory_mean_for_uneven_batches(size
 def _gradient_worker(rank, rendezvous, result):
     import torch.distributed as dist
 
-    from workflow_distillation.training.distributed import average_gradients, initialize_replica
+    from student_aware_distillation.training.distributed import average_gradients, initialize_replica
 
     dist.init_process_group("gloo", init_method=rendezvous, rank=rank, world_size=2)
     try:
@@ -102,7 +102,7 @@ def test_real_two_rank_sync_broadcasts_adapters_and_averages_dense_gradients(tmp
 
 
 def test_host_admission_conservatively_rejects_or_serializes_before_forward():
-    from workflow_distillation.training.memory import execution_mode
+    from student_aware_distillation.training.memory import execution_mode
 
     memory = {"current_bytes": 10 * 2**30, "limit_bytes": 30 * 2**30}
     assert execution_mode([3 * 2**30, 3 * 2**30], memory, allow_serial=False) == "parallel"
@@ -118,7 +118,7 @@ def test_host_admission_conservatively_rejects_or_serializes_before_forward():
 def test_t4_admission_matches_legacy_observed_pinned_memory_and_reclaimable_cache():
     import importlib.util
 
-    from workflow_distillation.training.memory import HostMemoryPolicy
+    from student_aware_distillation.training.memory import HostMemoryPolicy
 
     path = Path("cloud/kaggle/recovery/adaptive_memory.py")
     spec = importlib.util.spec_from_file_location("frozen_memory_for_test", path)
@@ -145,7 +145,7 @@ def test_t4_admission_matches_legacy_observed_pinned_memory_and_reclaimable_cach
 
 @pytest.mark.parametrize("version", [1, 2])
 def test_cgroup_reader_preserves_cache_accounting_for_memory_policy(tmp_path, version):
-    from workflow_distillation.training.memory import cgroup_memory
+    from student_aware_distillation.training.memory import cgroup_memory
 
     if version == 2:
         (tmp_path / "memory.current").write_text("24000")

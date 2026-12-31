@@ -8,7 +8,7 @@ def test_detached_launcher_prints_commands_without_starting_gpu():
         [
             sys.executable,
             "-m",
-            "workflow_distillation.lora_fp16.launch",
+            "student_aware_distillation.lora_fp16.launch",
             "--dry-run",
             "--resume",
             "latest",
@@ -55,10 +55,10 @@ def test_group_launch_runs_same_profile_in_order_and_stops_on_failed_pilot(tmp_p
     assert result.returncode == 0, result.stderr
     stages = [json.loads(line) for line in calls.read_text().splitlines()]
     assert len(stages) == 4
-    assert stages[0][1] == "workflow_distillation.lora_fp16.assets"
+    assert stages[0][1] == "student_aware_distillation.lora_fp16.assets"
     assert stages[1][stages[1].index("--mode")+1] == "preflight"
     assert stages[2][stages[2].index("--mode")+1] == "pilot"
-    assert stages[3][1] == "workflow_distillation.lora_fp16.launch"
+    assert stages[3][1] == "student_aware_distillation.lora_fp16.launch"
     for stage in stages[1:]:
         assert stage[stage.index("--config")+1].endswith("/group_loss.json")
         assert stage[stage.index("--output")+1] == str(tmp_path / "output")

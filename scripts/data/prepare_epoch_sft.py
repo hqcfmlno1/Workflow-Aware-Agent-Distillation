@@ -13,8 +13,8 @@ from pathlib import Path
 import numpy as np
 from transformers import AutoTokenizer
 
-from workflow_distillation.epoch_data import sha256_file
-from workflow_distillation.weighted_sft_data import TEMPLATE_SHA256, WEIGHTS, annotate_record
+from student_aware_distillation.epoch_data import sha256_file
+from student_aware_distillation.weighted_sft_data import TEMPLATE_SHA256, WEIGHTS, annotate_record
 
 
 def eligible_record(record: dict) -> bool:

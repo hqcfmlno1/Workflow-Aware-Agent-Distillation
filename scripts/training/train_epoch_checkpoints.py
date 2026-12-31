@@ -14,10 +14,10 @@ import json
 import random
 from pathlib import Path
 
-from workflow_distillation.lora_sft import cli
-from workflow_distillation.lora_sft.checkpoints import HuggingFacePublisher
-from workflow_distillation.lora_sft.config import RunConfig
-from workflow_distillation.lora_sft.engine import run_loop
+from student_aware_distillation.lora_sft import cli
+from student_aware_distillation.lora_sft.checkpoints import HuggingFacePublisher
+from student_aware_distillation.lora_sft.config import RunConfig
+from student_aware_distillation.lora_sft.engine import run_loop
 
 
 def publish_preserving_rng(publisher, path):

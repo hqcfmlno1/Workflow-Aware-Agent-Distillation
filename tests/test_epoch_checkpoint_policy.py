@@ -8,7 +8,7 @@ from test_training_checkpoints import fake_hub, setup_training  # noqa: F401
 
 def test_epoch_only_saves_and_uploads_both_epoch_ends(tmp_path, fake_hub):  # noqa: F811
     from scripts.training.train_epoch_checkpoints import epoch_loop
-    from workflow_distillation.lora_fp16.checkpoints import CheckpointManager, HuggingFacePublisher
+    from student_aware_distillation.lora_fp16.checkpoints import CheckpointManager, HuggingFacePublisher
 
     state = setup_training()
     manager = CheckpointManager(tmp_path / "checkpoints", {"original_identity": 20},
@@ -36,7 +36,7 @@ def test_epoch_only_saves_and_uploads_both_epoch_ends(tmp_path, fake_hub):  # no
 
 def test_graceful_mid_epoch_stop_saves_locally_without_upload(tmp_path, fake_hub):  # noqa: F811
     from scripts.training.train_epoch_checkpoints import epoch_loop
-    from workflow_distillation.lora_fp16.checkpoints import HuggingFacePublisher
+    from student_aware_distillation.lora_fp16.checkpoints import HuggingFacePublisher
 
     publisher = HuggingFacePublisher("owner/epochs", prefix="run", keep_last=1, pinned_steps=[3, 6])
     updates, local = [], []
@@ -78,7 +78,7 @@ def test_epoch_upload_restores_training_rng_even_when_network_raises():
 
 def test_resume_epoch_boundary_retries_publication_before_another_update(tmp_path, fake_hub):  # noqa: F811
     from scripts.training.train_epoch_checkpoints import epoch_loop
-    from workflow_distillation.lora_fp16.checkpoints import CheckpointManager, HuggingFacePublisher
+    from student_aware_distillation.lora_fp16.checkpoints import CheckpointManager, HuggingFacePublisher
 
     state = setup_training()
     manager = CheckpointManager(tmp_path / "checkpoints", {}, pinned_steps=[1, 2])
@@ -110,8 +110,8 @@ def test_startup_needs_no_hub_connection_before_epoch_upload(tmp_path, monkeypat
     from huggingface_hub import HfApi
 
     from scripts.training import train_epoch_checkpoints as entry
-    from workflow_distillation.epoch_data import sha256_file
-    from workflow_distillation.lora_fp16.metacurate import write_corpus
+    from student_aware_distillation.epoch_data import sha256_file
+    from student_aware_distillation.lora_fp16.metacurate import write_corpus
 
     corpus = tmp_path / "corpus"
     write_corpus([

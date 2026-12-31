@@ -147,7 +147,7 @@ def model_loading_options(config):
     """Keep NF4 explicit and use the same quantization settings as training."""
     import torch
 
-    from workflow_distillation.optimized_qlora import device_plan
+    from student_aware_distillation.optimized_qlora import device_plan
 
     options = dict(
         dtype=torch.float16,

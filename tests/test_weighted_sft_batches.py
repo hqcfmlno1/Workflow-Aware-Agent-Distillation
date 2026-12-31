@@ -2,7 +2,7 @@
 
 import pytest
 
-from workflow_distillation import weighted_sft_batches as batches
+from student_aware_distillation import weighted_sft_batches as batches
 
 
 def test_uneven_final_batch_has_zero_weight_padding_and_exact_global_mean():

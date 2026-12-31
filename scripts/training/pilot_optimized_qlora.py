@@ -20,7 +20,7 @@ MODEL = "Qwen/Qwen3.5-4B"
 REVISION = "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
 OUTPUT = ROOT / "outputs/training/optimized_qlora"
 
-from workflow_distillation.training_checkpoints import (  # noqa: E402
+from student_aware_distillation.training_checkpoints import (  # noqa: E402
     CheckpointManager,
     HuggingFacePublisher,
     StopBudget,
@@ -38,14 +38,14 @@ def worker(args):
     from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
     from transformers import BitsAndBytesConfig, Qwen3_5ForConditionalGeneration
 
-    from workflow_distillation.optimized_qlora import (
+    from student_aware_distillation.optimized_qlora import (
         blocked_delta_rule,
         checkpoint_across_devices,
         device_plan,
         validate_records,
     )
-    from workflow_distillation.t4_attention import register_t4_sdpa
-    from workflow_distillation.weighted_sft_loss import chunked_hidden_loss
+    from student_aware_distillation.t4_attention import register_t4_sdpa
+    from student_aware_distillation.weighted_sft_loss import chunked_hidden_loss
 
     records = json.loads(Path(args.records).read_text())
     validate_records(records)

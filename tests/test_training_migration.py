@@ -6,8 +6,8 @@ import pytest
 import torch
 from test_training_checkpoints import fake_hub, setup_training, step  # noqa: F401
 
-from workflow_distillation.epoch_data import sha256_file
-from workflow_distillation.training_checkpoints import (
+from student_aware_distillation.epoch_data import sha256_file
+from student_aware_distillation.training_checkpoints import (
     CheckpointManager,
     HuggingFacePublisher,
 )
@@ -28,7 +28,7 @@ def make_parent(tmp_path, publisher=None):
 
 
 def test_parent_to_child_migration_preserves_next_update_optimizer_scaler_rng(tmp_path):
-    from workflow_distillation.training.checkpoints import MigrationManager, parent_binding
+    from student_aware_distillation.training.checkpoints import MigrationManager, parent_binding
 
     source, parent = make_parent(tmp_path)
     binding = parent_binding(parent / "manifest.json", sha256_file(parent / "manifest.json"))
@@ -60,7 +60,7 @@ def test_parent_to_child_migration_preserves_next_update_optimizer_scaler_rng(tm
 
 
 def test_migration_publisher_is_atomic_idempotent_retained_and_never_rolls_back(tmp_path, fake_hub):  # noqa: F811
-    from workflow_distillation.training.checkpoints import (
+    from student_aware_distillation.training.checkpoints import (
         MigrationManager,
         MigrationPublisher,
         parent_binding,
@@ -104,7 +104,7 @@ def test_migration_publisher_is_atomic_idempotent_retained_and_never_rolls_back(
 
 
 def test_manifest_with_same_identity_but_different_cursor_cannot_be_parent(tmp_path, fake_hub):  # noqa: F811
-    from workflow_distillation.training.checkpoints import (
+    from student_aware_distillation.training.checkpoints import (
         MigrationManager,
         MigrationPublisher,
         parent_binding,
@@ -137,15 +137,15 @@ def test_manifest_with_same_identity_but_different_cursor_cannot_be_parent(tmp_p
 
 
 def test_parent_validation_rejects_objective_data_and_package_drift(tmp_path):
-    from workflow_distillation.diverse_continuation import fingerprint
-    from workflow_distillation.training.compatibility import validate_parent
-    from workflow_distillation.training.config import Experiment, load_profile
-    from workflow_distillation.training.identity import package_versions
+    from student_aware_distillation.diverse_continuation import fingerprint
+    from student_aware_distillation.training.compatibility import validate_parent
+    from student_aware_distillation.training.config import Experiment, load_profile
+    from student_aware_distillation.training.identity import package_versions
 
     profile = load_profile(Path("configs/training/gpus/rtx3090_24gb/profile.json"))
     plan = {"ordered_indices": [0, 1, 2, 3], "source_index_sha256": "data"}
     # Use real historical source hashes and installed versions for a CPU-safe audit.
-    from workflow_distillation.training.compatibility import source_hashes
+    from student_aware_distillation.training.compatibility import source_hashes
 
     hashes = source_hashes()
     identity = {
@@ -154,7 +154,7 @@ def test_parent_validation_rejects_objective_data_and_package_drift(tmp_path):
         "records_sha256": "data",
         "packages": package_versions(),
         "math_sources": {
-            n: hashes["src/workflow_distillation/" + n]
+            n: hashes["src/student_aware_distillation/" + n]
             for n in (
                 "optimized_qlora.py",
                 "weighted_sft_loss.py",
@@ -169,7 +169,7 @@ def test_parent_validation_rejects_objective_data_and_package_drift(tmp_path):
             "pool_continuation": {"plan_sha256": fingerprint(plan)},
             "gpu_execution": {
                 "runtime_sha256": hashes[
-                    "src/workflow_distillation/gpu_profiles/rtx4080_32gb/runtime.py"
+                    "src/student_aware_distillation/gpu_profiles/rtx4080_32gb/runtime.py"
                 ],
                 "profile": {
                     "attention": "t4_repeated_kv",

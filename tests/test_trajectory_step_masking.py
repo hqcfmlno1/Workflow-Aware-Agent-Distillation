@@ -10,7 +10,7 @@ import pytest
 
 
 def api():
-    return importlib.import_module("workflow_distillation.trajectory_step_masking")
+    return importlib.import_module("student_aware_distillation.trajectory_step_masking")
 
 
 @pytest.fixture

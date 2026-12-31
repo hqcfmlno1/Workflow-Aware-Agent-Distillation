@@ -1,7 +1,7 @@
 # Cách chia và chấm reasoning span trong run LoRA hiện tại
 
 Ngày kiểm tra: 2026-10-27. Branch `sft/offline-span-anchor`.
-Code đang chạy: `src/workflow_distillation/lora_fp16/span_data.py` và
+Code đang chạy: `src/student_aware_distillation/lora_fp16/span_data.py` và
 `span_cached_scoring.py`. Provenance profile: `coding-span-v2-section-anchor`.
 
 ## 1. Span là phần nào?

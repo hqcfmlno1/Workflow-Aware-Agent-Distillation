@@ -167,7 +167,7 @@ def test_checkpoint_cleanup_precedes_serialization_and_preserves_resume(monkeypa
     torch = pytest.importorskip('torch')
     from test_training_checkpoints import load, save, setup_training, step
 
-    from workflow_distillation import training_checkpoints as checkpoints
+    from student_aware_distillation import training_checkpoints as checkpoints
 
     recovery = load_recovery()
     training = setup_training()
@@ -238,11 +238,11 @@ def test_worker_startup_installs_both_hooks_and_suppresses_hub_progress(tmp_path
     result = subprocess.run(
         [sys.executable, '-c',
          'import os, torch; '
-         'from workflow_distillation.training_checkpoints import CheckpointManager; '
+         'from student_aware_distillation.training_checkpoints import CheckpointManager; '
          'assert torch.autograd.graph.save_on_cpu.__enter__._first_run_host_cache_cleanup; '
          'assert CheckpointManager.save._first_run_checkpoint_cleanup; '
          'assert os.environ["HF_HUB_DISABLE_PROGRESS_BARS"] == "1"; '
-         'from workflow_distillation import qlora_runtime; '
+         'from student_aware_distillation import qlora_runtime; '
          'assert bool(getattr(qlora_runtime.build_replica, '
          '"_first_run_adaptive_execution", False)) == '
          '(os.environ.get("FIRST_RUN_ADAPTIVE_MEMORY") == "1"); '

@@ -6,7 +6,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from workflow_distillation.checkpoint_download import download_checkpoint, resolve_checkpoint
+from student_aware_distillation.checkpoint_download import download_checkpoint, resolve_checkpoint
 
 
 def hub_fixture(tmp_path, monkeypatch):
@@ -115,7 +115,7 @@ def test_refuses_same_step_from_another_source(tmp_path, monkeypatch):
 
 
 def test_cache_reuse_refreshes_pinned_revision_and_trusted_metadata(tmp_path, monkeypatch):
-    from workflow_distillation import checkpoint_download as module
+    from student_aware_distillation import checkpoint_download as module
 
     hub_fixture(tmp_path, monkeypatch)
     out = tmp_path / "out"

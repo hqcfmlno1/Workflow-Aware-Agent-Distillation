@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def test_project_package_and_core_dependencies_are_importable() -> None:
     modules = [
-        "workflow_distillation",
+        "student_aware_distillation",
         "httpx",
         "datasets",
         "pandas",

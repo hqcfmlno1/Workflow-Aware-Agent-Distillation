@@ -6,7 +6,7 @@ from test_weighted_sft_data import record, tokenizer  # noqa: F401
 
 
 def api():
-    from workflow_distillation.lora_fp16 import span_data
+    from student_aware_distillation.lora_fp16 import span_data
 
     return span_data
 
@@ -31,7 +31,7 @@ def test_ranks_deadzone_negative_scores_and_single_span_follow_upstream():
 
 
 def test_exact_render_multi_call_submit_and_independent_anchor(tokenizer):  # noqa: F811
-    from workflow_distillation.weighted_sft_data import annotate_record
+    from student_aware_distillation.weighted_sft_data import annotate_record
 
     m = api()
     source = record(tokenizer)
@@ -63,7 +63,7 @@ def test_exact_render_multi_call_submit_and_independent_anchor(tokenizer):  # no
 
 def test_template_omission_and_changed_ids_fail_closed(tokenizer):  # noqa: F811
     from scripts.data.prepare_action_focused_sft import serialize
-    from workflow_distillation.weighted_sft_data import annotate_record
+    from student_aware_distillation.weighted_sft_data import annotate_record
 
     m = api()
     source = record(tokenizer)
@@ -90,7 +90,7 @@ def test_character_overlap_weights_do_not_modify_protocol():
 
 
 def test_anchor_covers_verified_reasoning_closing_tag_but_masks_supplied_prefix(tokenizer):  # noqa: F811
-    from workflow_distillation.weighted_sft_data import annotate_record
+    from student_aware_distillation.weighted_sft_data import annotate_record
 
     m = api()
     source = record(tokenizer)

@@ -313,7 +313,7 @@ Output trên server: `outputs/training/first run/vast-pool-20261021/`, alias
 `outputs/training/first run/current/`. Xem log gọn trên server bằng:
 
 ```bash
-tail -n 20 -F '/workspace/Workflow-Aware-Agent-Distillation/outputs/training/first run/current/telemetry/progress.log'
+tail -n 20 -F '/workspace/student-aware-coding-agent-distillation/outputs/training/first run/current/telemetry/progress.log'
 ```
 
 HF được upload trực tiếp từ server này. Mirror log về máy cá nhân chỉ để xem,

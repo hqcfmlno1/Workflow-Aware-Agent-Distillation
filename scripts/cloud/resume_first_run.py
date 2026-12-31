@@ -69,7 +69,7 @@ def run():
     subprocess.check_call([sys.executable, '-m', 'pip', 'install', '-r',
                            str(project / 'cloud/kaggle/weighted-requirements.txt')])
     sys.path.insert(0, str(project / 'src'))
-    from workflow_distillation.training_checkpoints import download_latest_checkpoint
+    from student_aware_distillation.training_checkpoints import download_latest_checkpoint
 
     base_args = json.loads((assets / 'training-arguments.json').read_text())
     index = Path(base_args[base_args.index('--index') + 1])

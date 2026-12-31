@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
-from workflow_distillation.training_checkpoints import download_latest_checkpoint  # noqa: E402
+from student_aware_distillation.training_checkpoints import download_latest_checkpoint  # noqa: E402
 
 
 def main():

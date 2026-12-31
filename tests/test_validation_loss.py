@@ -6,7 +6,7 @@ import pytest
 import torch
 import torch.nn.functional as F
 
-from workflow_distillation.validation_loss import (
+from student_aware_distillation.validation_loss import (
     aggregate,
     evaluate_record,
     load_adapter,
@@ -71,7 +71,7 @@ def test_resume_ignores_only_unterminated_tail_and_rejects_conflicting_rows(tmp_
 
 
 def test_adapter_load_checks_hash_keys_and_finiteness_before_any_copy(tmp_path):
-    from workflow_distillation.epoch_data import sha256_file
+    from student_aware_distillation.epoch_data import sha256_file
 
     model = torch.nn.Linear(2, 2, bias=False)
     path = tmp_path / "adapter.pt"
@@ -90,8 +90,8 @@ def test_adapter_load_checks_hash_keys_and_finiteness_before_any_copy(tmp_path):
 
 
 def test_local_discovery_ignores_staging_and_rejects_wrong_dataset(tmp_path):
-    from workflow_distillation.lora_fp16.config import RunConfig
-    from workflow_distillation.validation_checkpoints import discover
+    from student_aware_distillation.lora_fp16.config import RunConfig
+    from student_aware_distillation.validation_checkpoints import discover
 
     config = RunConfig()
     root = tmp_path / "checkpoints"
@@ -129,7 +129,7 @@ def test_partial_resume_completes_only_missing_trajectory_and_exports(tmp_path):
 
     from test_fp16_training import records, tiny_state
 
-    from workflow_distillation.validation_checkpoints import evaluate_items
+    from student_aware_distillation.validation_checkpoints import evaluate_items
 
     state = tiny_state()
     state.model.disable_adapter = nullcontext
@@ -175,7 +175,7 @@ def test_partial_resume_completes_only_missing_trajectory_and_exports(tmp_path):
 
 
 def test_export_never_leaves_stale_metrics_for_changed_evaluation(tmp_path):
-    from workflow_distillation.validation_checkpoints import export
+    from student_aware_distillation.validation_checkpoints import export
 
     (tmp_path / "validation-loss.csv").write_text("old result\n")
     (tmp_path / "trajectory-loss.csv").write_text("old result\n")
@@ -197,7 +197,7 @@ def test_changed_fingerprint_recomputes_instead_of_reusing_old_losses(tmp_path):
 
     from test_fp16_training import records, tiny_state
 
-    from workflow_distillation.validation_checkpoints import evaluate_items
+    from student_aware_distillation.validation_checkpoints import evaluate_items
 
     state = tiny_state()
     state.model.disable_adapter = nullcontext

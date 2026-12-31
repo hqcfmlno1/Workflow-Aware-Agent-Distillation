@@ -15,8 +15,8 @@ from urllib.error import HTTPError
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
-from workflow_distillation.epoch_data import EpochDataset, sha256_file  # noqa: E402
-from workflow_distillation.training_checkpoints import HuggingFacePublisher  # noqa: E402
+from student_aware_distillation.epoch_data import EpochDataset, sha256_file  # noqa: E402
+from student_aware_distillation.training_checkpoints import HuggingFacePublisher  # noqa: E402
 
 
 def find_index(path, expected_sha256, *, root=Path("/kaggle/input")):

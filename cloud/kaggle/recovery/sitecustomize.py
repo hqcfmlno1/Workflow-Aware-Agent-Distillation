@@ -21,14 +21,14 @@ if os.environ.get('FIRST_RUN_HOST_CACHE_RECOVERY') == '1':
         if 'LOCAL_RANK' in os.environ:
             import torch
 
-            from workflow_distillation.training_checkpoints import CheckpointManager
+            from student_aware_distillation.training_checkpoints import CheckpointManager
 
             install_cache_cleanup(torch)
             install_checkpoint_cleanup(torch, CheckpointManager)
             if os.environ.get('FIRST_RUN_ADAPTIVE_MEMORY') == '1':
                 from adaptive_memory import install_adaptive_execution
 
-                from workflow_distillation import qlora_runtime
+                from student_aware_distillation import qlora_runtime
 
                 install_adaptive_execution(torch, qlora_runtime, CheckpointManager, emit)
             emit({'event': 'host_cache_recovery_installed', 'rank': os.environ['LOCAL_RANK'],

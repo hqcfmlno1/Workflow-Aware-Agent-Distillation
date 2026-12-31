@@ -12,7 +12,7 @@ def rows():
 
 
 def test_pool_suffix_prioritizes_new_tasks_then_balances_repos_without_repeats():
-    from workflow_distillation.vast_pool_continuation import extend_order
+    from student_aware_distillation.vast_pool_continuation import extend_order
 
     source = rows()
     result = extend_order(source, list(range(7)), [0, 1], 28000)
@@ -23,7 +23,7 @@ def test_pool_suffix_prioritizes_new_tasks_then_balances_repos_without_repeats()
 
 @pytest.mark.parametrize("bad", ["long", "duplicate", "outside"])
 def test_pool_extension_rejects_ineligible_or_ambiguous_sources(bad):
-    from workflow_distillation.vast_pool_continuation import extend_order
+    from student_aware_distillation.vast_pool_continuation import extend_order
 
     source, order, prefix = rows(), list(range(7)), [0, 1]
     if bad == "long":
@@ -39,7 +39,7 @@ def test_pool_extension_rejects_ineligible_or_ambiguous_sources(bad):
 def test_extension_identity_keeps_math_and_embeds_ancestor_metadata(tmp_path):
     from test_vast_existing_child import fixture
 
-    from workflow_distillation.vast_pool_continuation import extension_identity, manifest_digest
+    from student_aware_distillation.vast_pool_continuation import extension_identity, manifest_digest
 
     _, _, parent = fixture(tmp_path)
     original = copy.deepcopy(parent)
@@ -65,10 +65,10 @@ def test_expansion_restores_optimizer_and_rng_from_the_exact_parent(tmp_path, mo
     from test_filtered_continuation import make_training, update
     from test_vast_existing_child import fixture
 
-    from workflow_distillation import training_checkpoints as checkpoints
-    from workflow_distillation.training_checkpoints import CheckpointManager, _manifest
-    from workflow_distillation.vast_microbatch import migration_manager
-    from workflow_distillation.vast_pool_continuation import extension_identity, manifest_digest
+    from student_aware_distillation import training_checkpoints as checkpoints
+    from student_aware_distillation.training_checkpoints import CheckpointManager, _manifest
+    from student_aware_distillation.vast_microbatch import migration_manager
+    from student_aware_distillation.vast_pool_continuation import extension_identity, manifest_digest
 
     _, _, old = fixture(tmp_path)
     training = make_training()

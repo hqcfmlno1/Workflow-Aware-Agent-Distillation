@@ -4,7 +4,7 @@ Tên trong log: **`first run`**. Trainer gốc:
 `scripts/training/train_qlora_epoch.py`; continuation đã lọc dùng
 `scripts/training/train_qlora_filtered.py`. Cấu hình số học nằm tại
 [`qlora_current_config.md`](qlora_current_config.md) và
-`src/workflow_distillation/qlora_runtime.py`.
+`src/student_aware_distillation/qlora_runtime.py`.
 
 Trạng thái xác nhận ngày 2026-10-18: cấu hình r=32/alpha=64, PagedAdamW32bit đã
 resume trên hai T4 và publish checkpoint **375** (750 trajectory). Recovery 6

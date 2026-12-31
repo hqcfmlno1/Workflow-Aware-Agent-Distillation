@@ -60,8 +60,8 @@ def turns():
 
 
 def test_cached_hybrid_branches_match_full_and_reuse_unablated_history():
-    from workflow_distillation.lora_fp16.span_cached_scoring import PrefixScorer
-    from workflow_distillation.lora_fp16.span_scoring import score_turn
+    from student_aware_distillation.lora_fp16.span_cached_scoring import PrefixScorer
+    from student_aware_distillation.lora_fp16.span_scoring import score_turn
 
     state = hybrid_reference()
     scorer = PrefixScorer(state, Characters(), prefill_chunk_tokens=5)
@@ -80,7 +80,7 @@ def test_cached_hybrid_branches_match_full_and_reuse_unablated_history():
 
 
 def test_singleton_skips_forwards_but_rejects_changed_action_tokens():
-    from workflow_distillation.lora_fp16.span_cached_scoring import PrefixScorer
+    from student_aware_distillation.lora_fp16.span_cached_scoring import PrefixScorer
 
     scorer = PrefixScorer(hybrid_reference(), Characters())
     turn = turns()[0]
@@ -94,7 +94,7 @@ def test_singleton_skips_forwards_but_rejects_changed_action_tokens():
 
 
 def test_partial_variant_resume_skips_completed_forward_and_preserves_scores():
-    from workflow_distillation.lora_fp16.span_cached_scoring import PrefixScorer
+    from student_aware_distillation.lora_fp16.span_cached_scoring import PrefixScorer
 
     state = hybrid_reference()
     scorer = PrefixScorer(state, Characters())
@@ -110,7 +110,7 @@ def test_partial_variant_resume_skips_completed_forward_and_preserves_scores():
 
 
 def test_changed_prefix_resets_cache_instead_of_reusing_different_history():
-    from workflow_distillation.lora_fp16.span_cached_scoring import PrefixScorer
+    from student_aware_distillation.lora_fp16.span_cached_scoring import PrefixScorer
 
     scorer = PrefixScorer(hybrid_reference(), Characters())
     turn = turns()[0]
@@ -125,13 +125,13 @@ def test_changed_prefix_resets_cache_instead_of_reusing_different_history():
 def test_cached_identity_is_separate_and_reference_reuse_is_strict(tmp_path):
     from dataclasses import replace
 
-    from workflow_distillation.lora_fp16.config import RunConfig
-    from workflow_distillation.lora_fp16.span_cache import ScoreStore
-    from workflow_distillation.lora_fp16.span_cached_scoring import (
+    from student_aware_distillation.lora_fp16.config import RunConfig
+    from student_aware_distillation.lora_fp16.span_cache import ScoreStore
+    from student_aware_distillation.lora_fp16.span_cached_scoring import (
         reference_identity,
         reference_source,
     )
-    from workflow_distillation.lora_fp16.span_scoring import reference_identity as old_identity
+    from student_aware_distillation.lora_fp16.span_scoring import reference_identity as old_identity
 
     cfg = RunConfig()
     cached = replace(cfg, span_scoring_backend="prefix-cache")

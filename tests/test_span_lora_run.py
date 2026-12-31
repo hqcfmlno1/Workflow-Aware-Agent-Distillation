@@ -7,7 +7,7 @@ from test_training_checkpoints import fake_hub  # noqa: F401
 
 
 def config():
-    from workflow_distillation.lora_fp16.config import RunConfig
+    from student_aware_distillation.lora_fp16.config import RunConfig
 
     return RunConfig(
         base_dtype="bfloat16",
@@ -17,11 +17,11 @@ def config():
 
 
 def test_preflight_rejects_missing_partial_and_wrong_reference_before_gpu(tmp_path):
-    from workflow_distillation.epoch_data import sha256_file
-    from workflow_distillation.lora_fp16.cli import prepare
-    from workflow_distillation.lora_fp16.metacurate import write_corpus
-    from workflow_distillation.lora_fp16.span_cache import ScoreStore
-    from workflow_distillation.lora_fp16.span_scoring import reference_identity
+    from student_aware_distillation.epoch_data import sha256_file
+    from student_aware_distillation.lora_fp16.cli import prepare
+    from student_aware_distillation.lora_fp16.metacurate import write_corpus
+    from student_aware_distillation.lora_fp16.span_cache import ScoreStore
+    from student_aware_distillation.lora_fp16.span_scoring import reference_identity
 
     row = dict(
         trajectory_id="a",
@@ -62,9 +62,9 @@ def test_preflight_rejects_missing_partial_and_wrong_reference_before_gpu(tmp_pa
 def test_epoch_only_publication_retention_and_failed_upload_retry(tmp_path, fake_hub):  # noqa: F811
     from test_fp16_training import tiny_state
 
-    from workflow_distillation.lora_fp16.checkpoints import CheckpointManager
-    from workflow_distillation.lora_fp16.span_run import EpochPublisher
-    from workflow_distillation.training_checkpoints import HuggingFacePublisher
+    from student_aware_distillation.lora_fp16.checkpoints import CheckpointManager
+    from student_aware_distillation.lora_fp16.span_run import EpochPublisher
+    from student_aware_distillation.training_checkpoints import HuggingFacePublisher
 
     state = tiny_state()
     (tmp_path / "events.jsonl").write_text('{"event":"step","loss":1.0}\n')
@@ -94,7 +94,7 @@ def test_epoch_only_publication_retention_and_failed_upload_retry(tmp_path, fake
 
 
 def test_single_longest_pilot_does_only_one_trajectory(monkeypatch, tmp_path):
-    from workflow_distillation.lora_fp16 import cli
+    from student_aware_distillation.lora_fp16 import cli
 
     calls = []
 
@@ -124,7 +124,7 @@ def test_single_longest_pilot_does_only_one_trajectory(monkeypatch, tmp_path):
 
 
 def test_metrics_recovery_uses_checkpoint_cursor_without_duplicate_steps(tmp_path):
-    from workflow_distillation.lora_fp16.span_run import recover_events
+    from student_aware_distillation.lora_fp16.span_run import recover_events
 
     path = tmp_path / "events.jsonl"
     lines = [dict(event="step", global_step=i, loss=1 / i) for i in range(1, 5)]
@@ -145,8 +145,8 @@ def test_offline_cli_resumes_partial_turns_and_reuses_reference_without_gpu(tmp_
     from transformers import AutoTokenizer
 
     from scripts.training import score_span_lora as cli
-    from workflow_distillation.epoch_data import sha256_file
-    from workflow_distillation.lora_fp16.metacurate import write_corpus
+    from student_aware_distillation.epoch_data import sha256_file
+    from student_aware_distillation.lora_fp16.metacurate import write_corpus
 
     text = "hAlpha.Beta.TTGamma.Delta.UU"
     ids = Characters().encode(text)
@@ -233,7 +233,7 @@ def test_offline_cli_resumes_partial_turns_and_reuses_reference_without_gpu(tmp_
 def test_failed_epoch_upload_keeps_endpoint_and_retry_precedes_training(tmp_path):
     from test_fp16_training import tiny_state
 
-    from workflow_distillation.lora_fp16.span_run import EpochPublisher, SpanCheckpointManager
+    from student_aware_distillation.lora_fp16.span_run import EpochPublisher, SpanCheckpointManager
 
     class Remote:
         fail = True
@@ -375,8 +375,8 @@ def test_pipeline_transitions_to_supervised_training_after_complete_scoring(tmp_
     )
     assert result.returncode == 0, result.stderr
     assert "scripts.training.score_span_lora" in calls[0]
-    assert calls[-1][:5] == ["-u", "-m", "workflow_distillation.span_anchor", "--mode", "train"]
-    assert "workflow_distillation.lora_sft.launch" not in str(calls)
+    assert calls[-1][:5] == ["-u", "-m", "student_aware_distillation.span_anchor", "--mode", "train"]
+    assert "student_aware_distillation.lora_sft.launch" not in str(calls)
     assert calls[-1][calls[-1].index("--span-sidecar") + 1] == str(tmp_path / "scores_cached")
 
 
@@ -394,7 +394,7 @@ def test_pipeline_reuses_completed_scores_and_resumes_local_checkpoint(tmp_path)
 def test_interrupted_log_copy_never_becomes_a_completed_upload(tmp_path, monkeypatch):
     import shutil
 
-    from workflow_distillation.lora_fp16.span_run import EpochPublisher
+    from student_aware_distillation.lora_fp16.span_run import EpochPublisher
 
     output = tmp_path / "run"
     output.mkdir()
@@ -428,7 +428,7 @@ def test_incomplete_peft_export_is_rebuilt_before_upload(tmp_path):
     import torch
     from safetensors.torch import save_file
 
-    from workflow_distillation.lora_fp16.span_run import EpochPublisher
+    from student_aware_distillation.lora_fp16.span_run import EpochPublisher
 
     checkpoint = tmp_path / "checkpoint-00000002"
     checkpoint.mkdir()
@@ -458,7 +458,7 @@ def test_incomplete_peft_export_is_rebuilt_before_upload(tmp_path):
 
 
 def test_hub_resume_restores_prior_step_curve_and_keeps_old_stdout(tmp_path):
-    from workflow_distillation.lora_fp16 import span_run
+    from student_aware_distillation.lora_fp16 import span_run
 
     checkpoint = tmp_path / "checkpoint-00000002"
     checkpoint.mkdir()

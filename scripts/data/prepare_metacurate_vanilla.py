@@ -13,8 +13,8 @@ from pathlib import Path
 
 import numpy as np
 
-from workflow_distillation.epoch_data import sha256_file
-from workflow_distillation.lora_sft.metacurate import load_corpus, write_corpus
+from student_aware_distillation.epoch_data import sha256_file
+from student_aware_distillation.lora_sft.metacurate import load_corpus, write_corpus
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
@@ -33,7 +33,7 @@ def initialize(tokenizer_path, tools_path):
 
 def render(row):
     from scripts.data.prepare_action_focused_sft import normalize, serialize
-    from workflow_distillation.weighted_sft_data import annotate_record
+    from student_aware_distillation.weighted_sft_data import annotate_record
 
     messages, tools, checks = normalize({"messages": row["messages"], "tools": TOOLS})
     rendered = serialize(messages, tools, TOKENIZER)
@@ -80,7 +80,7 @@ def main():
         "renderer_sources": {
             n: sha256_file(ROOT / n) for n in (
                 "scripts/data/prepare_action_focused_sft.py",
-                "src/workflow_distillation/weighted_sft_data.py",
+                "src/student_aware_distillation/weighted_sft_data.py",
                 "scripts/data/prepare_metacurate_vanilla.py",
             )
         },

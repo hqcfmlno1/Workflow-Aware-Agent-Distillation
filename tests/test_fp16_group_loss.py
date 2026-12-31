@@ -7,8 +7,8 @@ import pytest
 import torch
 import torch.nn.functional as F
 
-from workflow_distillation.lora_fp16.config import RunConfig
-from workflow_distillation.lora_fp16.engine import trajectory_loss
+from student_aware_distillation.lora_fp16.config import RunConfig
+from student_aware_distillation.lora_fp16.engine import trajectory_loss
 
 GROUP_WEIGHTS = (0, 0.15, 0.05, 1.0, 0.5)
 
@@ -29,7 +29,7 @@ def dense_reference(logits, ids, groups, weights, alpha):
 @pytest.mark.parametrize("alpha", [0.0, 0.5, 1.0])
 @pytest.mark.parametrize("weights", [GROUP_WEIGHTS, (0, 0, 0, 1, 0.5)])
 def test_chunked_group_loss_matches_dense_value_and_gradients(alpha, weights):
-    from workflow_distillation.lora_fp16.loss import chunked_hidden_loss, group_loss_parameters
+    from student_aware_distillation.lora_fp16.loss import chunked_hidden_loss, group_loss_parameters
 
     torch.manual_seed(17)
     ids = torch.tensor([[1, 2, 3, 4, 5, 6, 7, 8, 2]])
@@ -51,7 +51,7 @@ def test_chunked_group_loss_matches_dense_value_and_gradients(alpha, weights):
 
 
 def test_group_normalization_uses_one_shared_denominator_and_omits_empty_groups():
-    from workflow_distillation.lora_fp16.loss import group_loss_parameters
+    from student_aware_distillation.lora_fp16.loss import group_loss_parameters
 
     weights, denominator = group_loss_parameters([0, 1, 1, 1, 1, 3, 4], GROUP_WEIGHTS, 0.5)
     assert denominator == pytest.approx(0.15 * 2 + 1 + 0.5)
@@ -109,7 +109,7 @@ def test_approved_profile_and_checkpoint_identity_are_explicit():
 
 
 def test_objective_identity_survives_pilot_json_roundtrip():
-    from workflow_distillation.lora_fp16.cli import validate_pilot
+    from student_aware_distillation.lora_fp16.cli import validate_pilot
 
     config = RunConfig(
         loss_normalization="token_group", length_alpha=0.5, group_weights=GROUP_WEIGHTS
@@ -123,7 +123,7 @@ def test_objective_identity_survives_pilot_json_roundtrip():
 def test_accumulated_group_objective_is_uniform_trajectory_mean():
     from test_fp16_training import tiny_state
 
-    from workflow_distillation.lora_fp16.engine import train_update
+    from student_aware_distillation.lora_fp16.engine import train_update
 
     config = RunConfig(
         loss_normalization="token_group", length_alpha=0.5, group_weights=GROUP_WEIGHTS

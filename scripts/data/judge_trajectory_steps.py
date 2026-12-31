@@ -16,7 +16,7 @@ from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from datetime import UTC, datetime
 from pathlib import Path
 
-from workflow_distillation.trajectory_step_masking import (
+from student_aware_distillation.trajectory_step_masking import (
     atomic_json,
     fingerprint,
     judge_record,

@@ -2,7 +2,7 @@ from dataclasses import dataclass
 
 import pytest
 
-from workflow_distillation.student_aware_intervention import (
+from student_aware_distillation.methods.phase2.student_aware_intervention import (
     InterventionController,
     ReviewConfig,
     ReviewRequest,

@@ -6,7 +6,7 @@ from test_training_checkpoints import fake_hub, save, setup_training, step  # no
 def test_hub_retention_preserves_epoch_boundaries_beside_recent_recovery(
     tmp_path, fake_hub  # noqa: F811
 ):
-    from workflow_distillation.lora_fp16.checkpoints import CheckpointManager, HuggingFacePublisher
+    from student_aware_distillation.lora_fp16.checkpoints import CheckpointManager, HuggingFacePublisher
 
     training = setup_training()
     publisher = HuggingFacePublisher(

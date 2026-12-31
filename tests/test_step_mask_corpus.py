@@ -8,9 +8,9 @@ from transformers import AutoTokenizer
 def test_mask_selected_step_including_calls_but_preserve_other_step_and_inputs():
     from test_weighted_sft_data import record
 
-    from workflow_distillation.step_mask_corpus import apply_step_mask
-    from workflow_distillation.step_mask_token_provenance import annotate_record as annotate_owned
-    from workflow_distillation.weighted_sft_data import annotate_record
+    from student_aware_distillation.step_mask_corpus import apply_step_mask
+    from student_aware_distillation.step_mask_token_provenance import annotate_record as annotate_owned
+    from student_aware_distillation.weighted_sft_data import annotate_record
 
     tokenizer = AutoTokenizer.from_pretrained("data/raw/qwen35_4b_tokenizer", local_files_only=True)
     source = record(tokenizer)
@@ -33,7 +33,7 @@ def test_mask_selected_step_including_calls_but_preserve_other_step_and_inputs()
 
 
 def test_zero_remaining_targets_fail_instead_of_dividing_by_zero():
-    from workflow_distillation.step_mask_corpus import apply_step_mask
+    from student_aware_distillation.step_mask_corpus import apply_step_mask
 
     row = {
         "input_ids": [1, 2, 3],

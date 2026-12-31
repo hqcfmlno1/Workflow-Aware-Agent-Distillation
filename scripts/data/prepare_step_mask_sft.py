@@ -14,11 +14,11 @@ from pathlib import Path
 import numpy as np
 
 from scripts.data.prepare_action_focused_sft import normalize, serialize
-from workflow_distillation.epoch_data import EpochDataset, sha256_file
-from workflow_distillation.lora_sft.metacurate import load_corpus, write_corpus
-from workflow_distillation.step_mask_corpus import apply_step_mask
-from workflow_distillation.step_mask_token_provenance import annotate_record
-from workflow_distillation.trajectory_step_masking import (
+from student_aware_distillation.epoch_data import EpochDataset, sha256_file
+from student_aware_distillation.lora_sft.metacurate import load_corpus, write_corpus
+from student_aware_distillation.step_mask_corpus import apply_step_mask
+from student_aware_distillation.step_mask_token_provenance import annotate_record
+from student_aware_distillation.trajectory_step_masking import (
     atomic_json,
     fingerprint,
     prepare_record,
@@ -163,9 +163,9 @@ def main():
             n: sha256_file(ROOT / n)
             for n in (
                 "scripts/data/prepare_step_mask_sft.py",
-                "src/workflow_distillation/step_mask_corpus.py",
-                "src/workflow_distillation/weighted_sft_data.py",
-                "src/workflow_distillation/step_mask_token_provenance.py",
+                "src/student_aware_distillation/step_mask_corpus.py",
+                "src/student_aware_distillation/weighted_sft_data.py",
+                "src/student_aware_distillation/step_mask_token_provenance.py",
             )
         },
     }

@@ -1,6 +1,6 @@
 # Pull latest checkpoint directly from the training repo
 
-The module `workflow_distillation.checkpoint_download` only **reads** an existing
+The module `student_aware_distillation.checkpoint_download` only **reads** an existing
 Hugging Face model/dataset repo. It never creates a repo, uploads a snapshot or
 updates a remote pointer. The default source is the current reasoning-weight2 run:
 
@@ -19,19 +19,19 @@ Do not paste tokens into commands or chat.
 Equivalent when the project is installed:
 
 ```bash
-python -m workflow_distillation.checkpoint_download
+python -m student_aware_distillation.checkpoint_download
 ```
 
 Only inspect the current latest checkpoint and progress (no adapter download):
 
 ```bash
-python -m workflow_distillation.checkpoint_download --metadata-only
+python -m student_aware_distillation.checkpoint_download --metadata-only
 ```
 
 Download another run, or pin an older checkpoint/revision:
 
 ```bash
-python -m workflow_distillation.checkpoint_download \
+python -m student_aware_distillation.checkpoint_download \
   --repo hqcfmlno1/QwenStacy-4b-fp16-tqs060-group-loss-run1 \
   --prefix fp16-tqs060-group-loss \
   --output outputs/checkpoints/group-loss
@@ -75,7 +75,7 @@ switching to another model. Read-only access cannot preserve deleted remote file
 Python API:
 
 ```python
-from workflow_distillation.checkpoint_download import download_checkpoint, resolve_checkpoint
+from student_aware_distillation.checkpoint_download import download_checkpoint, resolve_checkpoint
 
 snapshot = resolve_checkpoint()  # small metadata only
 result = download_checkpoint(destination="outputs/checkpoints/reasoning200")

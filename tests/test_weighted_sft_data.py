@@ -6,7 +6,7 @@ import pytest
 from transformers import AutoTokenizer
 
 from scripts.data.prepare_action_focused_sft import serialize
-from workflow_distillation import weighted_sft_data as data
+from student_aware_distillation import weighted_sft_data as data
 
 
 @pytest.fixture(scope="module")

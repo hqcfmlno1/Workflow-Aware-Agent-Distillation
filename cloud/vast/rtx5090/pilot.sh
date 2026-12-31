@@ -7,4 +7,4 @@ export CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES:-0}"
 export PYTORCH_ALLOC_CONF=expandable_segments:True
 export TOKENIZERS_PARALLELISM=false
 cd "$TASK_REPO_ROOT"
-exec "$TASK_VENV/bin/python" -u -m workflow_distillation.lora_fp16 --mode pilot "$@"
+exec "$TASK_VENV/bin/python" -u -m student_aware_distillation.lora_fp16 --mode pilot "$@"

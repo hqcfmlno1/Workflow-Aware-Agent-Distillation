@@ -4,7 +4,7 @@ import copy
 
 import pytest
 
-from workflow_distillation.vast_microbatch import transition_identity
+from student_aware_distillation.vast_microbatch import transition_identity
 
 
 def fixture(tmp_path):
@@ -27,7 +27,7 @@ def fixture(tmp_path):
 
 
 def test_existing_child_validates_without_any_ancestor_state_files(tmp_path):
-    from workflow_distillation.vast_existing_child import existing_child_binding
+    from student_aware_distillation.vast_existing_child import existing_child_binding
 
     script, baseline, child = fixture(tmp_path)
     binding, identity = existing_child_binding(child, baseline, "parent-sha", script)
@@ -40,7 +40,7 @@ def test_existing_child_validates_without_any_ancestor_state_files(tmp_path):
 
 @pytest.mark.parametrize("change", ["config", "source", "package", "script", "parent", "cursor"])
 def test_existing_child_rejects_changed_identity_or_invalid_progress(tmp_path, change):
-    from workflow_distillation.vast_existing_child import existing_child_binding
+    from student_aware_distillation.vast_existing_child import existing_child_binding
 
     script, baseline, child = fixture(tmp_path)
     child = copy.deepcopy(child)

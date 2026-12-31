@@ -33,7 +33,7 @@
 
 ### Task 1: Exact rendered span/action provenance
 
-**Files:** Create `src/workflow_distillation/lora_fp16/span_data.py`, `scripts/data/prepare_span_lora.py`, `tests/test_span_lora_data.py`.
+**Files:** Create `src/student_aware_distillation/lora_fp16/span_data.py`, `scripts/data/prepare_span_lora.py`, `tests/test_span_lora_data.py`.
 
 **Interfaces:** `prepare_turns(messages: list[dict], tools: list[dict], tokenizer: object, expected_ids: list[int], groups: list[int]) -> list[dict]`. Each turn record contains message index, rendered prefix/text offsets, disjoint reasoning spans, action target IDs, group IDs and scoring eligibility. `span_weights(deltas: list[float], floor: float=0.1, dead_zone: float=0.05) -> list[float]` implements spec ranks/spread.
 
@@ -45,7 +45,7 @@
 
 ### Task 2: Resumable offline scoring and reference cache
 
-**Files:** Create `src/workflow_distillation/lora_fp16/span_scoring.py`, `src/workflow_distillation/lora_fp16/span_cache.py`, `scripts/training/score_span_lora.py`, `tests/test_span_lora_scoring.py`.
+**Files:** Create `src/student_aware_distillation/lora_fp16/span_scoring.py`, `src/student_aware_distillation/lora_fp16/span_cache.py`, `scripts/training/score_span_lora.py`, `tests/test_span_lora_scoring.py`.
 
 **Interfaces:** `score_turn(model: object, tokenizer: object, turn: dict) -> dict` returns full/ablated action logps, deltas and span weights. `cache_reference(model: object, input_ids: object, groups: object, chunk_size: int) -> object` returns float32 target logps in supervised-token order. `load_sidecar(path: Path, corpus_hash: str, reference_identity: dict) -> dict` validates complete files and mappings before training. Sidecars contain `ref_logp.bin`, `weights.bin`, `anchor_weights.bin` and a manifest with per-record offsets/checksums/status. Anchor weights are float32, independently mapped from rationale/envelope provenance.
 
@@ -57,7 +57,7 @@
 
 ### Task 3: Cached-anchor weighted token objective
 
-**Files:** Create `src/workflow_distillation/lora_fp16/span_loss.py`, `tests/test_span_lora_loss.py`; modify `src/workflow_distillation/lora_fp16/config.py`, `engine.py`, `cli.py`, `loss.py` only at the new-objective integration points.
+**Files:** Create `src/student_aware_distillation/lora_fp16/span_loss.py`, `tests/test_span_lora_loss.py`; modify `src/student_aware_distillation/lora_fp16/config.py`, `engine.py`, `cli.py`, `loss.py` only at the new-objective integration points.
 
 **Interfaces:** `chunked_span_loss(hidden: object, head: object, labels: object, groups: object, weights: object, ref_logp: object, anchor_weights: object, beta: float=0.03, chunk_size: int=128) -> tuple[object, dict]`. Returns differentiable trajectory loss plus detached sum/count metrics. New config mode `offline_span_anchor`; preflight validates compatible complete sidecar. Existing `vanilla`, `token_mean`, `token_group` behaviors remain unchanged.
 
@@ -69,7 +69,7 @@
 
 ### Task 4: Run profile, recovery/log export and evaluation handoff
 
-**Files:** Create `configs/training/gpus/rtx5090_32gb/metacurate_span_anchor_bf16.json`, `scripts/training/run_metacurate_span_anchor.sh`, `tests/test_span_lora_run.py`; modify `src/workflow_distillation/lora_fp16/checkpoints.py`/`cli.py` only where necessary for the spec policy; document commands in `configs/training/gpus/rtx5090_32gb/METACURATE_SPAN_ANCHOR.md`.
+**Files:** Create `configs/training/gpus/rtx5090_32gb/metacurate_span_anchor_bf16.json`, `scripts/training/run_metacurate_span_anchor.sh`, `tests/test_span_lora_run.py`; modify `src/student_aware_distillation/lora_fp16/checkpoints.py`/`cli.py` only where necessary for the spec policy; document commands in `configs/training/gpus/rtx5090_32gb/METACURATE_SPAN_ANCHOR.md`.
 
 **Interfaces:** Shell entrypoint checks corpus+sidecar identity, prints pinned run config, then calls the existing training CLI in the new mode. Metrics are exported as JSONL with update, epoch, objective components, per-group statistics, LR, throughput, peak VRAM and run identity. HF upload bundles include epoch adapter, config, metrics and manifest.
 

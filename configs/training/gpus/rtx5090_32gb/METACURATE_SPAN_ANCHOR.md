@@ -198,7 +198,7 @@ use plain CE and independent task rollouts for comparison with vanilla.
 Copy logs back with normal scp; do not publish experiment logs to Git:
 
 ```bash
-scp -P PORT root@HOST:/workspace/Workflow-Aware-Agent-Distillation/outputs/training/rtx5090_32gb/metacurate1180-bf16-span-anchor-run1/events.jsonl ./events-span-anchor.jsonl
+scp -P PORT root@HOST:/workspace/student-aware-coding-agent-distillation/outputs/training/rtx5090_32gb/metacurate1180-bf16-span-anchor-run1/events.jsonl ./events-span-anchor.jsonl
 ```
 
 ## Cached scoring profile (2026-10-27)

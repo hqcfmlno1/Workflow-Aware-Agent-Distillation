@@ -11,9 +11,9 @@ import numpy as np
 import pytest
 from test_training_checkpoints import fake_hub  # noqa: F401 (shared in-memory Hub fixture)
 
-from workflow_distillation.epoch_data import EpochDataset, epoch_batches
-from workflow_distillation.epoch_training import run_epoch_loop
-from workflow_distillation.training_checkpoints import (
+from student_aware_distillation.epoch_data import EpochDataset, epoch_batches
+from student_aware_distillation.epoch_training import run_epoch_loop
+from student_aware_distillation.training_checkpoints import (
     CheckpointManager,
     HuggingFacePublisher,
     training_identity,
@@ -230,7 +230,7 @@ def test_migrate_parent_then_resume_child_without_replay_or_reset(continuation, 
 
 def test_parent_republish_and_child_hub_transition_keep_same_prefix_and_retention(
         continuation, tmp_path, fake_hub):  # noqa: F811
-    from workflow_distillation.training_checkpoints import download_latest_checkpoint
+    from student_aware_distillation.training_checkpoints import download_latest_checkpoint
 
     index, script, kwargs, _ = parent_files(tmp_path)
     training = make_training()

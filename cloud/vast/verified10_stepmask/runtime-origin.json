@@ -18,8 +18,8 @@
     "benchmarks/swe_bench_verified/serving.py": "2b9e35fbb240b625ca52b1d0f2547059dcbe8fecd785454626ed57149918dac3",
     "benchmarks/swe_bench_verified/step_resume.py": "462fb66fd0fac6fc26037e249a990bc344a2611f5303173b2490a66d25f49961",
     "benchmarks/swe_bench_verified/vllm_backend.py": "865207251c0414e337d4a5602dd2228348398c575d691157328d82e105f69bc5",
-    "workflow_distillation/__init__.py": "58bef42e0be9cf9beba832eb107c68d1210ebdca0b50e40c2c08e1d1eec93183",
-    "workflow_distillation/training/__init__.py": "049b57dcdb7a5ff4912f3a3d3fc207093b6713d1de59650f8c2cce34711889ef",
-    "workflow_distillation/training/config.py": "83fb8b8c87bd40913068d53acc9c5feb8b6e6e3087a72ab67f47523f73563c18"
+    "student_aware_distillation/__init__.py": "58bef42e0be9cf9beba832eb107c68d1210ebdca0b50e40c2c08e1d1eec93183",
+    "student_aware_distillation/training/__init__.py": "049b57dcdb7a5ff4912f3a3d3fc207093b6713d1de59650f8c2cce34711889ef",
+    "student_aware_distillation/training/config.py": "83fb8b8c87bd40913068d53acc9c5feb8b6e6e3087a72ab67f47523f73563c18"
   }
 }

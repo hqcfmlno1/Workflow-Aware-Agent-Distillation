@@ -33,15 +33,15 @@ for the chosen weights; alpha=1 recovers weighted means over content groups.
 From an existing clone on the server:
 
 ```bash
-git pull --ff-only origin sft/weighted-token-ce
+git pull --ff-only origin phase1/weighted-token-ce
 bash cloud/vast/rtx5090/run-group-loss.sh
 ```
 
 On a new server:
 
 ```bash
-git clone --branch sft/weighted-token-ce https://github.com/hqcfmlno1/Workflow-Aware-Agent-Distillation.git
-cd Workflow-Aware-Agent-Distillation
+git clone --branch phase1/weighted-token-ce https://github.com/hqcfmlno1/student-aware-coding-agent-distillation.git
+cd student-aware-coding-agent-distillation
 bash cloud/vast/rtx5090/run-group-loss.sh
 ```
 
@@ -97,7 +97,7 @@ it does not read balance or destroy an instance.
 ## Review and verification
 
 1. `group_loss.json`: approved settings; other hyperparameters match `run.json`.
-2. `src/workflow_distillation/lora_sft/loss.py`: counts, shared denominator.
+2. `src/student_aware_distillation/lora_sft/loss.py`: counts, shared denominator.
 3. `engine.py`: chunked CE integration and actual accumulation mean; the historical
    `weighted_sft_loss.py` stays unchanged for old-run source checksums.
 4. `cli.py`: objective fingerprint, preflight shares and pilot admission.
@@ -105,7 +105,7 @@ it does not read balance or destroy an instance.
 
 ```bash
 .venv/bin/python -m pytest tests/test_fp16_*.py tests/test_weighted_sft_loss.py
-.venv/bin/python -m workflow_distillation.lora_fp16 --mode preflight \
+.venv/bin/python -m student_aware_distillation.lora_fp16 --mode preflight \
   --config configs/training/gpus/rtx5090_32gb/group_loss.json \
   --output outputs/validation/token-group-loss-preflight
 ```

@@ -97,8 +97,8 @@ server directly from HF. An HF token with read access to the private dataset
 and write access for checkpoint backup is required.
 
 ```bash
-git clone --branch sft/weighted-token-ce https://github.com/hqcfmlno1/Workflow-Aware-Agent-Distillation.git
-cd Workflow-Aware-Agent-Distillation
+git clone --branch phase1/weighted-token-ce https://github.com/hqcfmlno1/student-aware-coding-agent-distillation.git
+cd student-aware-coding-agent-distillation
 bash cloud/vast/rtx5090/bootstrap.sh
 ```
 
@@ -173,7 +173,7 @@ when finished.
 ## Local verification and review order
 
 1. `selection.json`, `data.json`: frozen membership, task leakage, payload hashes.
-2. `src/workflow_distillation/lora_sft/data.py`: selection and full-token checks.
+2. `src/student_aware_distillation/lora_sft/data.py`: selection and full-token checks.
 3. `config.py`, `model.py`: dtype, trainable blocks, attention/GDN and optimizer.
 4. `engine.py`: per-trajectory loss, accumulation, validation and cursor.
 5. `cli.py`, `training_checkpoints.py`: pilot, scheduler and pinned retention.
@@ -181,7 +181,7 @@ when finished.
 
 ```bash
 .venv/bin/python -m pytest tests/test_fp16_*.py tests/test_training_checkpoints.py
-.venv/bin/python -m workflow_distillation.lora_fp16 --mode preflight
+.venv/bin/python -m student_aware_distillation.lora_fp16 --mode preflight
 ```
 
 These checks do not establish RTX5090 memory fit, long-run stability, or completion

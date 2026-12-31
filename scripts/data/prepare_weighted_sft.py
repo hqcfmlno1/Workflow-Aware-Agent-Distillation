@@ -13,7 +13,7 @@ from pathlib import Path
 import numpy as np
 from transformers import AutoTokenizer
 
-from workflow_distillation.weighted_sft_data import TEMPLATE_SHA256, WEIGHTS, annotate_record
+from student_aware_distillation.weighted_sft_data import TEMPLATE_SHA256, WEIGHTS, annotate_record
 
 
 def main():

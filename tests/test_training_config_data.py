@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_gpu_profiles_are_complete_and_keep_experiment_math_separate():
-    from workflow_distillation.training.config import Experiment, load_profile
+    from student_aware_distillation.training.config import Experiment, load_profile
 
     for name, batch, mode in [
         ("t4_16gb", 1, "cpu"),
@@ -26,7 +26,7 @@ def test_gpu_profiles_are_complete_and_keep_experiment_math_separate():
 def test_profiles_fail_closed_on_unsupported_or_ambiguous_settings():
     from dataclasses import replace
 
-    from workflow_distillation.training.config import GPUProfile
+    from student_aware_distillation.training.config import GPUProfile
 
     profile = GPUProfile("test", "NVIDIA GeForce RTX 3090", 22 * 2**30, 2, "cpu", 0)
     for changes in (
@@ -44,8 +44,8 @@ def test_profiles_fail_closed_on_unsupported_or_ambiguous_settings():
 
 
 def test_batch_schedule_matches_legacy_including_partial_tail():
-    from workflow_distillation.training.data import batch_schedule
-    from workflow_distillation.vast_microbatch import batch_schedule as legacy
+    from student_aware_distillation.training.data import batch_schedule
+    from student_aware_distillation.vast_microbatch import batch_schedule as legacy
 
     transition = {"global_step": 710, "next_batch": 710, "samples_consumed": 1420}
     actual = batch_schedule(9966, 2, transition)
@@ -62,9 +62,9 @@ def test_approved_pool_is_rebuilt_and_tampering_is_rejected(tmp_path):
 
     from test_diverse_continuation import source_files
 
-    from workflow_distillation.diverse_continuation import build_plan
-    from workflow_distillation.training.data import read_pool_plan
-    from workflow_distillation.vast_pool_continuation import build_pool_plan
+    from student_aware_distillation.diverse_continuation import build_plan
+    from student_aware_distillation.training.data import read_pool_plan
+    from student_aware_distillation.vast_pool_continuation import build_pool_plan
 
     index, source = source_files(tmp_path)
     cohort = tmp_path / "cohort.json"

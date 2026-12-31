@@ -28,7 +28,7 @@ def candidates():
 
 
 def test_split_is_fixed_task_disjoint_and_excludes_sibling_attempts():
-    from workflow_distillation.lora_fp16.data import select_split
+    from student_aware_distillation.lora_fp16.data import select_split
 
     rows = candidates()
     result = select_split(rows, seed=42)
@@ -51,7 +51,7 @@ def test_split_is_fixed_task_disjoint_and_excludes_sibling_attempts():
 
 
 def test_split_rejects_duplicate_ids_and_incomplete_category():
-    from workflow_distillation.lora_fp16.data import select_split
+    from student_aware_distillation.lora_fp16.data import select_split
 
     rows = candidates()
     with pytest.raises(ValueError):
@@ -61,8 +61,8 @@ def test_split_rejects_duplicate_ids_and_incomplete_category():
 
 
 def test_portable_bundle_preserves_full_ids_groups_and_rejects_corruption(tmp_path):
-    from workflow_distillation.epoch_data import EpochDataset, sha256_file
-    from workflow_distillation.lora_fp16.data import load_bundle, write_bundle
+    from student_aware_distillation.epoch_data import EpochDataset, sha256_file
+    from student_aware_distillation.lora_fp16.data import load_bundle, write_bundle
 
     source = tmp_path / "source"
     source.mkdir()

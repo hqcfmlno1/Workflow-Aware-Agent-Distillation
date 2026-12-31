@@ -74,8 +74,8 @@ def _distributed_worker(rank, directory, serial_first):
     sys.path.insert(0, str(HOOKS))
     from adaptive_memory import install_adaptive_execution
 
-    from workflow_distillation.training_checkpoints import CheckpointManager
-    from workflow_distillation.weighted_sft_batches import distributed_slots
+    from student_aware_distillation.training_checkpoints import CheckpointManager
+    from student_aware_distillation.weighted_sft_batches import distributed_slots
 
     root = Path(directory)
     torch.set_num_threads(1)
@@ -131,7 +131,7 @@ def _distributed_worker(rank, directory, serial_first):
                 scaler = torch.amp.GradScaler("cpu", init_scale=8)
                 return full, replica, None, list(full.parameters()), optimizer, scaler
 
-            from workflow_distillation import qlora_runtime
+            from student_aware_distillation import qlora_runtime
 
             runtime = SimpleNamespace(CONFIG=qlora_runtime.CONFIG.copy(), build_replica=build)
 
@@ -248,7 +248,7 @@ def test_two_rank_switching_and_resume_preserve_updates_and_rng(tmp_path, serial
 def test_constructor_override_is_restored_if_model_loading_fails(adaptive):
     from types import SimpleNamespace
 
-    from workflow_distillation.qlora_runtime import CONFIG
+    from student_aware_distillation.qlora_runtime import CONFIG
 
     class Original:
         pass

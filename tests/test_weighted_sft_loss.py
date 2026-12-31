@@ -4,7 +4,7 @@ import pytest
 
 torch = pytest.importorskip("torch")
 
-from workflow_distillation.weighted_sft_loss import (  # noqa: E402
+from student_aware_distillation.weighted_sft_loss import (  # noqa: E402
     chunked_hidden_loss,
     weighted_logits_loss,
 )
@@ -71,7 +71,7 @@ def test_chunked_loss_moves_targets_and_states_to_a_separate_head_device():
 
 @pytest.mark.skipif(torch.cuda.device_count() < 2, reason="Requires two remote GPUs")
 def test_partition_checkpoint_preserves_dropout_rng_on_destination_gpu():
-    from workflow_distillation.optimized_qlora import checkpoint_across_devices
+    from student_aware_distillation.optimized_qlora import checkpoint_across_devices
 
     # Accelerate moves inputs inside the layer forward, after checkpoint has
     # inspected argument devices. Native checkpoint would save only GPU 0 RNG.
@@ -101,7 +101,7 @@ def test_delta_rule_blocking_preserves_full_history_and_all_input_gradients(devi
     from torch.utils.checkpoint import checkpoint
     from transformers.models.qwen3_5.modeling_qwen3_5 import torch_chunk_gated_delta_rule
 
-    from workflow_distillation.optimized_qlora import blocked_delta_rule
+    from student_aware_distillation.optimized_qlora import blocked_delta_rule
 
     torch.manual_seed(28)
     dtype = torch.float16 if device == "cuda" else torch.float32
@@ -138,7 +138,7 @@ def test_delta_rule_blocking_preserves_full_history_and_all_input_gradients(devi
 def test_repeated_kv_attention_matches_native_gqa_outputs_and_gradients():
     from types import SimpleNamespace
 
-    from workflow_distillation.t4_attention import repeated_kv_sdpa
+    from student_aware_distillation.t4_attention import repeated_kv_sdpa
 
     torch.manual_seed(7)
     q = torch.randn(1, 4, 7, 8, requires_grad=True)

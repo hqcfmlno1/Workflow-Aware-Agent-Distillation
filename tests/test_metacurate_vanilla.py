@@ -8,7 +8,7 @@ from test_training_checkpoints import fake_hub  # noqa: F401
 
 
 def vanilla_config(**kwargs):
-    from workflow_distillation.lora_fp16.config import RunConfig
+    from student_aware_distillation.lora_fp16.config import RunConfig
 
     return RunConfig(
         base_dtype="bfloat16", loss_normalization="vanilla",
@@ -17,8 +17,8 @@ def vanilla_config(**kwargs):
 
 
 def test_bf16_model_load_and_scaler_policy_leave_fp16_default_intact():
-    from workflow_distillation.lora_fp16.config import RunConfig
-    from workflow_distillation.lora_fp16.model import model_kwargs, scaler_enabled
+    from student_aware_distillation.lora_fp16.config import RunConfig
+    from student_aware_distillation.lora_fp16.model import model_kwargs, scaler_enabled
 
     assert model_kwargs(vanilla_config())["dtype"] == "bfloat16"
     assert not scaler_enabled(vanilla_config())
@@ -31,7 +31,7 @@ def test_bf16_model_load_and_scaler_policy_leave_fp16_default_intact():
 def test_vanilla_accumulation_matches_plain_assistant_ce_and_gradients():
     from test_fp16_training import tiny_state
 
-    from workflow_distillation.lora_fp16.engine import train_update
+    from student_aware_distillation.lora_fp16.engine import train_update
 
     actual, config = tiny_state(), vanilla_config()
     expected = copy.deepcopy(actual)
@@ -57,8 +57,8 @@ def test_vanilla_accumulation_matches_plain_assistant_ce_and_gradients():
 
 
 def test_complete_corpus_has_no_holdout_and_rejects_corrupt_length(tmp_path):
-    from workflow_distillation.epoch_data import sha256_file
-    from workflow_distillation.lora_fp16.metacurate import load_corpus, write_corpus
+    from student_aware_distillation.epoch_data import sha256_file
+    from student_aware_distillation.lora_fp16.metacurate import load_corpus, write_corpus
 
     records = [
         dict(trajectory_id="a", task_key="same", input_ids=[1, 2, 3, 4],
@@ -87,7 +87,7 @@ def test_complete_corpus_has_no_holdout_and_rejects_corrupt_length(tmp_path):
     {"input_ids": [1] * 36001, "groups": [0] + [1] * 36000, "full_token_count": 36001},
 ])
 def test_corpus_never_truncates_or_accepts_unsuccessful_records(tmp_path, change):
-    from workflow_distillation.lora_fp16.metacurate import write_corpus
+    from student_aware_distillation.lora_fp16.metacurate import write_corpus
 
     record = dict(trajectory_id="a", task_key="t", input_ids=[1, 2], groups=[0, 1],
                   resolved=True, full_token_count=2)
@@ -96,7 +96,7 @@ def test_corpus_never_truncates_or_accepts_unsuccessful_records(tmp_path, change
 
 
 def test_all_1180_trajectories_are_consumed_twice_and_epoch_saves_are_unconditional():
-    from workflow_distillation.lora_fp16.engine import run_loop, schedule
+    from student_aware_distillation.lora_fp16.engine import run_loop, schedule
 
     batches = schedule(1180, epochs=2, accumulation=4, seed=42)
     assert len(batches) == 590
@@ -117,7 +117,7 @@ def test_all_1180_trajectories_are_consumed_twice_and_epoch_saves_are_unconditio
 def test_latest_one_retention_pins_both_epoch_ends(tmp_path):
     from test_fp16_training import tiny_state
 
-    from workflow_distillation.lora_fp16.checkpoints import CheckpointManager
+    from student_aware_distillation.lora_fp16.checkpoints import CheckpointManager
 
     state = tiny_state()
     manager = CheckpointManager(tmp_path, {}, keep_last=1, pinned_steps=[295, 590])
@@ -132,7 +132,7 @@ def test_latest_one_retention_pins_both_epoch_ends(tmp_path):
 def test_single_recovery_hub_policy_preserves_all_pinned_epochs(tmp_path, fake_hub):  # noqa: F811
     from test_training_checkpoints import save, setup_training, step
 
-    from workflow_distillation.lora_fp16.checkpoints import CheckpointManager, HuggingFacePublisher
+    from student_aware_distillation.lora_fp16.checkpoints import CheckpointManager, HuggingFacePublisher
 
     training = setup_training()
     publisher = HuggingFacePublisher(

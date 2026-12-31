@@ -2,7 +2,7 @@
 
 import pytest
 
-from workflow_distillation import optimized_qlora as probe
+from student_aware_distillation import optimized_qlora as probe
 
 
 def test_two_gpu_plan_covers_every_layer_and_keeps_tied_weights_together():

@@ -10,7 +10,7 @@ from transformers import AutoTokenizer
 
 from scripts.data.prepare_action_focused_sft import serialize
 from scripts.data.prepare_epoch_sft import eligible_record, prepare
-from workflow_distillation.epoch_data import EpochDataset, epoch_batches
+from student_aware_distillation.epoch_data import EpochDataset, epoch_batches
 
 
 @pytest.fixture(scope="module")

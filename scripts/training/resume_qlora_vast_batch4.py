@@ -18,7 +18,7 @@ batch4 = importlib.util.module_from_spec(spec)
 sys.modules[spec.name] = batch4
 spec.loader.exec_module(batch4)
 
-from workflow_distillation.vast_existing_child import existing_child_binding  # noqa: E402
+from student_aware_distillation.vast_existing_child import existing_child_binding  # noqa: E402
 
 original_parser = batch4.parser
 

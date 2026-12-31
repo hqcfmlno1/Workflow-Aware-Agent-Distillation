@@ -42,12 +42,12 @@ class TinyDataset:
 def _step_worker(rank, root):
     import torch.distributed as dist
 
-    from workflow_distillation.training.config import GPUProfile
-    from workflow_distillation.training.device import DeviceRuntime
-    from workflow_distillation.training.distributed import initialize_replica
-    from workflow_distillation.training.engine import Step
-    from workflow_distillation.training.model import ModelState
-    from workflow_distillation.weighted_sft_loss import weighted_logits_loss
+    from student_aware_distillation.training.config import GPUProfile
+    from student_aware_distillation.training.device import DeviceRuntime
+    from student_aware_distillation.training.distributed import initialize_replica
+    from student_aware_distillation.training.engine import Step
+    from student_aware_distillation.training.model import ModelState
+    from student_aware_distillation.weighted_sft_loss import weighted_logits_loss
 
     torch.set_num_threads(1)
     dist.init_process_group(

@@ -12,10 +12,10 @@ def _worker(rank, root):
     import torch.distributed as dist
     from torch.nn.parallel import DistributedDataParallel
 
-    from workflow_distillation.epoch_data import epoch_batches
-    from workflow_distillation.epoch_training import initial_progress, run_epoch_loop
-    from workflow_distillation.training_checkpoints import CheckpointManager
-    from workflow_distillation.weighted_sft_batches import distributed_slots
+    from student_aware_distillation.epoch_data import epoch_batches
+    from student_aware_distillation.epoch_training import initial_progress, run_epoch_loop
+    from student_aware_distillation.training_checkpoints import CheckpointManager
+    from student_aware_distillation.weighted_sft_batches import distributed_slots
 
     torch.set_num_threads(1)
     dist.init_process_group("gloo", init_method=f"file://{root}/rendezvous",

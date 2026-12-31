@@ -7,7 +7,7 @@ import json
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
-from workflow_distillation.training.config import LORA_TARGETS, MODEL, REVISION
+from student_aware_distillation.training.config import LORA_TARGETS, MODEL, REVISION
 
 MINI_VERSION = "2.4.6"
 DATASET = "princeton-nlp/SWE-bench_Verified"

@@ -2,8 +2,8 @@
 
 import pytest
 
-from workflow_distillation import epoch_training
-from workflow_distillation.epoch_data import epoch_batches
+from student_aware_distillation import epoch_training
+from student_aware_distillation.epoch_data import epoch_batches
 
 
 def test_cursor_rejects_replaying_or_omitting_consumed_examples():
@@ -17,7 +17,7 @@ def test_cursor_rejects_replaying_or_omitting_consumed_examples():
 def test_first_update_is_saved_and_resume_finishes_odd_epoch_without_replay(tmp_path):
     from test_training_checkpoints import load, setup_training, step
 
-    from workflow_distillation.training_checkpoints import CheckpointManager
+    from student_aware_distillation.training_checkpoints import CheckpointManager
 
     training = setup_training()
     manager = CheckpointManager(tmp_path, {}, keep_last=1)

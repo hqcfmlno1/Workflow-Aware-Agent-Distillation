@@ -8,8 +8,8 @@ from pathlib import Path
 
 import pandas as pd
 
-from workflow_distillation.epoch_data import EpochDataset, sha256_file
-from workflow_distillation.lora_sft.data import select_split, write_bundle
+from student_aware_distillation.epoch_data import EpochDataset, sha256_file
+from student_aware_distillation.lora_sft.data import select_split, write_bundle
 
 
 def main():

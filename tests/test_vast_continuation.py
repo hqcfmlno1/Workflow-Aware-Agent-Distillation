@@ -8,9 +8,9 @@ import pytest
 from test_filtered_continuation import make_training, parent_files, trainer_module, update
 from test_training_checkpoints import fake_hub  # noqa: F401
 
-from workflow_distillation import diverse_continuation as diversity
-from workflow_distillation.epoch_data import sha256_file
-from workflow_distillation.training_checkpoints import CheckpointManager, training_identity
+from student_aware_distillation import diverse_continuation as diversity
+from student_aware_distillation.epoch_data import sha256_file
+from student_aware_distillation.training_checkpoints import CheckpointManager, training_identity
 
 
 def setup_migration(tmp_path, monkeypatch):
@@ -53,7 +53,7 @@ def setup_migration(tmp_path, monkeypatch):
 def test_vast_parent_migration_preserves_optimizer_rng_and_uses_new_order(tmp_path, monkeypatch):
     import torch
 
-    from workflow_distillation import vast_continuation as vast
+    from student_aware_distillation import vast_continuation as vast
 
     index, source, cohort, script, filtered_script, kwargs, checkpoint, training = setup_migration(
         tmp_path, monkeypatch
@@ -121,7 +121,7 @@ def test_vast_parent_migration_preserves_optimizer_rng_and_uses_new_order(tmp_pa
 
 @pytest.mark.parametrize("mutation", ["cursor", "stamp", "pin", "source", "cohort"])
 def test_vast_binding_rejects_wrong_parent_or_order(tmp_path, monkeypatch, mutation):
-    from workflow_distillation import vast_continuation as vast
+    from student_aware_distillation import vast_continuation as vast
 
     index, source, cohort, _, filtered_script, _, checkpoint, _ = setup_migration(
         tmp_path, monkeypatch
@@ -158,8 +158,8 @@ def test_vast_hub_transition_keeps_parent_until_child_and_rejects_rollback(
     monkeypatch,
     fake_hub,  # noqa: F811
 ):
-    from workflow_distillation import vast_continuation as vast
-    from workflow_distillation.training_checkpoints import HuggingFacePublisher
+    from student_aware_distillation import vast_continuation as vast
+    from student_aware_distillation.training_checkpoints import HuggingFacePublisher
 
     index, source, cohort, script, filtered_script, kwargs, checkpoint, training = setup_migration(
         tmp_path, monkeypatch
@@ -209,8 +209,8 @@ def test_vast_hub_transition_keeps_parent_until_child_and_rejects_rollback(
 
 
 def test_vast_bounded_pilot_stops_after_one_update_and_saves(tmp_path, monkeypatch):
-    from workflow_distillation import vast_continuation as vast
-    from workflow_distillation.epoch_training import run_epoch_loop
+    from student_aware_distillation import vast_continuation as vast
+    from student_aware_distillation.epoch_training import run_epoch_loop
 
     index, source, cohort, script, filtered_script, _, checkpoint, _ = setup_migration(
         tmp_path, monkeypatch
@@ -244,8 +244,8 @@ def test_vast_bounded_pilot_stops_after_one_update_and_saves(tmp_path, monkeypat
 
 
 def test_vast_stop_file_requests_checkpoint_at_completed_boundary(tmp_path, monkeypatch):
-    from workflow_distillation import vast_continuation as vast
-    from workflow_distillation.epoch_training import run_epoch_loop
+    from student_aware_distillation import vast_continuation as vast
+    from student_aware_distillation.epoch_training import run_epoch_loop
 
     index, source, cohort, script, filtered_script, _, checkpoint, _ = setup_migration(
         tmp_path, monkeypatch

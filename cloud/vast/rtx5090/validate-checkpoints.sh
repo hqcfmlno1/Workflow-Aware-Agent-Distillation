@@ -17,7 +17,7 @@ TASK_OUTPUT="${VALIDATION_OUTPUT:-$TASK_REPO_ROOT/outputs/validation/checkpoint-
 mkdir -p "$TASK_OUTPUT"
 # A plan-only call inspects existing assets; no unnecessary model download.
 if [[ " $* " != *" --plan-only "* ]]; then
-    "$TASK_VENV/bin/python" -m workflow_distillation.lora_fp16.assets --with-model
+    "$TASK_VENV/bin/python" -m student_aware_distillation.lora_fp16.assets --with-model
 fi
 "$TASK_VENV/bin/python" -u scripts/evaluation/validate_checkpoints.py \
     --output "$TASK_OUTPUT" "$@" 2>&1 | tee -a "$TASK_OUTPUT/validation.log"

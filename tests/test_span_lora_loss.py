@@ -7,7 +7,7 @@ import torch.nn.functional as F
 
 
 def api():
-    from workflow_distillation.lora_fp16 import span_loss
+    from student_aware_distillation.lora_fp16 import span_loss
 
     return span_loss
 
@@ -75,8 +75,8 @@ def test_reference_identity_and_no_reasoning_envelope_anchor():
 def test_new_config_engine_accumulation_and_short_batch_keep_trajectory_mean():
     from test_fp16_training import tiny_state
 
-    from workflow_distillation.lora_fp16.config import RunConfig
-    from workflow_distillation.lora_fp16.engine import train_update, trajectory_loss
+    from student_aware_distillation.lora_fp16.config import RunConfig
+    from student_aware_distillation.lora_fp16.engine import train_update, trajectory_loss
 
     config = RunConfig(
         loss_normalization="offline_span_anchor",

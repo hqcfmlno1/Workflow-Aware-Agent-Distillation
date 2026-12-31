@@ -5,8 +5,8 @@ import pytest
 
 
 def test_fp16_model_arguments_are_unquantized_and_vision_is_cpu():
-    from workflow_distillation.lora_fp16.config import RunConfig
-    from workflow_distillation.lora_fp16.model import model_kwargs
+    from student_aware_distillation.lora_fp16.config import RunConfig
+    from student_aware_distillation.lora_fp16.model import model_kwargs
 
     kwargs = model_kwargs(RunConfig())
     assert kwargs["dtype"] == "float16"
@@ -26,7 +26,7 @@ def test_fp16_model_arguments_are_unquantized_and_vision_is_cpu():
 
 
 def test_committed_selection_is_disjoint_and_contains_all_original_candidates():
-    from workflow_distillation.lora_fp16.data import select_split
+    from student_aware_distillation.lora_fp16.data import select_split
 
     receipt = json.loads(Path("configs/training/gpus/rtx5090_32gb/selection.json").read_text())
     rows = receipt["candidates"]

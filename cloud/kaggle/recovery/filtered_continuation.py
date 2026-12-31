@@ -12,8 +12,8 @@ import json
 import math
 from pathlib import Path, PurePosixPath
 
-from workflow_distillation.epoch_data import epoch_batches, sha256_file
-from workflow_distillation.epoch_training import validate_progress
+from student_aware_distillation.epoch_data import epoch_batches, sha256_file
+from student_aware_distillation.epoch_training import validate_progress
 
 
 def fingerprint(value):
@@ -103,7 +103,7 @@ def publish_continuation(publisher, checkpoint, plan, child_identity, original_p
     """
     from huggingface_hub import CommitOperationAdd, CommitOperationDelete, HfApi, hf_hub_download
 
-    from workflow_distillation.training_checkpoints import _NAME, _manifest
+    from student_aware_distillation.training_checkpoints import _NAME, _manifest
 
     manifest = _manifest(checkpoint)
     if sha256_file(Path(checkpoint) / "manifest.json") == plan["parent"]["manifest_sha256"]:
@@ -218,7 +218,7 @@ def configure_trainer(trainer, plan, *, entrypoint):
 
     class ContinuationManager(original_manager):
         def load(self, checkpoint, **kwargs):
-            from workflow_distillation.training_checkpoints import latest_checkpoint
+            from student_aware_distillation.training_checkpoints import latest_checkpoint
 
             path = (latest_checkpoint(self.directory)
                     if str(checkpoint) == "latest" else Path(checkpoint))

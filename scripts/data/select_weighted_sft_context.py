@@ -7,7 +7,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from workflow_distillation.weighted_sft_batches import filter_full_history
+from student_aware_distillation.weighted_sft_batches import filter_full_history
 
 
 def main():

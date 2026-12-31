@@ -5,8 +5,8 @@ import json
 
 import pytest
 
-from workflow_distillation import diverse_continuation as diversity
-from workflow_distillation.epoch_data import epoch_batches, sha256_file
+from student_aware_distillation import diverse_continuation as diversity
+from student_aware_distillation.epoch_data import epoch_batches, sha256_file
 
 
 def source_files(tmp_path):

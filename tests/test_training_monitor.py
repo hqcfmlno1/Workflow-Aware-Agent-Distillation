@@ -8,7 +8,7 @@ import pytest
 
 
 def test_progress_reader_tolerates_partial_json_and_reports_both_rank_phases(tmp_path):
-    from workflow_distillation.training.monitor import progress_summary
+    from student_aware_distillation.training.monitor import progress_summary
 
     (tmp_path / "rank0.jsonl").write_text(
         "\n".join(
@@ -38,7 +38,7 @@ def test_progress_reader_tolerates_partial_json_and_reports_both_rank_phases(tmp
 
 
 def test_monitor_observes_failed_rank_and_kills_only_owned_worker_group(tmp_path):
-    from workflow_distillation.training.monitor import RunMonitor
+    from student_aware_distillation.training.monitor import RunMonitor
 
     worker = None
     try:
@@ -63,7 +63,7 @@ def test_monitor_observes_failed_rank_and_kills_only_owned_worker_group(tmp_path
 
 
 def test_progress_totals_survive_bounded_log_tail(tmp_path):
-    from workflow_distillation.training.monitor import progress_summary
+    from student_aware_distillation.training.monitor import progress_summary
 
     (tmp_path / "preflight.json").write_text(
         json.dumps({"samples": 9000, "total_optimizer_steps": 2250})
@@ -80,7 +80,7 @@ def test_progress_totals_survive_bounded_log_tail(tmp_path):
 def test_monitor_kills_detached_descendant_and_preserves_prior_child(tmp_path):
     from pathlib import Path
 
-    from workflow_distillation.training.monitor import RunMonitor
+    from student_aware_distillation.training.monitor import RunMonitor
 
     protected = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"])
     worker = None
@@ -131,8 +131,8 @@ def test_monitor_kills_detached_descendant_and_preserves_prior_child(tmp_path):
 
 
 def test_logged_runner_registers_its_exact_process_and_preserves_output(tmp_path):
-    from workflow_distillation.training.monitor import RunMonitor
-    from workflow_distillation.training.process import run_logged_process
+    from student_aware_distillation.training.monitor import RunMonitor
+    from student_aware_distillation.training.process import run_logged_process
 
     with RunMonitor(tmp_path, interval=0.02) as monitor:
         result = run_logged_process(
@@ -152,8 +152,8 @@ def test_runner_cleans_detached_worker_when_launcher_exits_before_scan(tmp_path,
     from contextlib import suppress
     from pathlib import Path
 
-    from workflow_distillation.training.monitor import RunMonitor
-    from workflow_distillation.training.process import run_logged_process
+    from student_aware_distillation.training.monitor import RunMonitor
+    from student_aware_distillation.training.process import run_logged_process
 
     child = None
     try:

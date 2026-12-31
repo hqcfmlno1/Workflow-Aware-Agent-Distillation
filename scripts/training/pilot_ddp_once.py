@@ -20,12 +20,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
-from workflow_distillation.ddp_probe import (  # noqa: E402
+from student_aware_distillation.ddp_probe import (  # noqa: E402
     rank_record,
     replica_device_plan,
     verify_replicas,
 )
-from workflow_distillation.training_checkpoints import (  # noqa: E402
+from student_aware_distillation.training_checkpoints import (  # noqa: E402
     CheckpointManager,
     HuggingFacePublisher,
     StopBudget,
@@ -52,9 +52,9 @@ def worker(records, args):
     from transformers import BitsAndBytesConfig, Qwen3_5ForConditionalGeneration
     from transformers.models.qwen3_5 import modeling_qwen3_5
 
-    from workflow_distillation.optimized_qlora import blocked_delta_rule
-    from workflow_distillation.t4_attention import register_t4_sdpa
-    from workflow_distillation.weighted_sft_loss import chunked_hidden_loss
+    from student_aware_distillation.optimized_qlora import blocked_delta_rule
+    from student_aware_distillation.t4_attention import register_t4_sdpa
+    from student_aware_distillation.weighted_sft_loss import chunked_hidden_loss
 
     rank = int(os.environ["LOCAL_RANK"])
     record = rank_record(records, rank)

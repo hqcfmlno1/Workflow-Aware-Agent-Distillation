@@ -9,8 +9,8 @@ Không thể tính loss ở các optimizer step không còn trọng số. Ví d�
 Dùng lại venv/token HF/cache của phiên train 5090. Dừng training trước khi đánh giá để tránh tranh GPU. Script không tự bật instance.
 
 ```bash
-cd /workspace/Workflow-Aware-Agent-Distillation
-git pull --ff-only origin sft/weighted-token-ce
+cd /workspace/student-aware-coding-agent-distillation
+git pull --ff-only origin phase1/weighted-token-ce
 bash cloud/vast/rtx5090/validate-checkpoints.sh --plan-only
 ```
 
@@ -23,7 +23,7 @@ nohup bash cloud/vast/rtx5090/validate-checkpoints.sh > /workspace/validation-la
 Xem log:
 
 ```bash
-tail -f /workspace/Workflow-Aware-Agent-Distillation/outputs/validation/checkpoint-loss/validation.log
+tail -f /workspace/student-aware-coding-agent-distillation/outputs/validation/checkpoint-loss/validation.log
 ```
 
 Chạy lại đúng lệnh sẽ tiếp tục từ trajectory chưa hoàn thành. Có khóa chống hai tiến trình cùng ghi output. Mỗi trajectory được flush/fsync vào JSONL; một lần ghi cuối bị ngắt sẽ được loại bỏ khi chạy tiếp. Dữ liệu/cache khác, adapter khác, mã đánh giá hoặc môi trường tính toán khác tạo fingerprint mới, không dùng nhầm kết quả trước.

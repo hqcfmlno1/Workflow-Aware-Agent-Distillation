@@ -11,22 +11,22 @@ from pathlib import Path
 
 import numpy as np
 
-from workflow_distillation.epoch_data import sha256_file
-from workflow_distillation.lora_sft.config import RunConfig
-from workflow_distillation.lora_sft.metacurate import load_corpus
-from workflow_distillation.span_anchor.span_cache import ScoreStore, atomic_json
-from workflow_distillation.span_anchor.span_cached_scoring import (
+from student_aware_distillation.epoch_data import sha256_file
+from student_aware_distillation.lora_sft.config import RunConfig
+from student_aware_distillation.lora_sft.metacurate import load_corpus
+from student_aware_distillation.span_anchor.span_cache import ScoreStore, atomic_json
+from student_aware_distillation.span_anchor.span_cached_scoring import (
     PrefixScorer,
     reference_identity,
     reference_source,
 )
-from workflow_distillation.span_anchor.span_data import token_weights
-from workflow_distillation.span_anchor.span_scoring import (
+from student_aware_distillation.span_anchor.span_data import token_weights
+from student_aware_distillation.span_anchor.span_scoring import (
     build_reference,
     cache_reference,
     score_turn,
 )
-from workflow_distillation.training.events import EventLog
+from student_aware_distillation.training.events import EventLog
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -108,7 +108,7 @@ def main(argv=None):
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         from transformers import AutoTokenizer
 
-        from workflow_distillation.training_checkpoints import StopBudget
+        from student_aware_distillation.training_checkpoints import StopBudget
 
         tokenizer = AutoTokenizer.from_pretrained(
             config.model, revision=config.revision, local_files_only=True

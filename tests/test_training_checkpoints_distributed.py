@@ -16,7 +16,7 @@ def _worker(rank, directory):
     from test_training_checkpoints import load, save, setup_training, step
     from torch.nn.parallel import DistributedDataParallel
 
-    from workflow_distillation.training_checkpoints import CheckpointManager, latest_checkpoint
+    from student_aware_distillation.training_checkpoints import CheckpointManager, latest_checkpoint
 
     root = Path(directory)
     torch.set_num_threads(1)

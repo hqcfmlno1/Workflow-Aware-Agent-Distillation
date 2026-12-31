@@ -9,8 +9,8 @@ import shutil
 import tempfile
 from pathlib import Path
 
-from workflow_distillation.diverse_continuation import build_plan, repository, validate_plan
-from workflow_distillation.epoch_data import EpochDataset
+from student_aware_distillation.diverse_continuation import build_plan, repository, validate_plan
+from student_aware_distillation.epoch_data import EpochDataset
 
 
 def json_bytes(value):

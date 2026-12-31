@@ -7,7 +7,7 @@ import torch.nn.functional as F
 
 
 def api():
-    from workflow_distillation.lora_fp16 import span_cache, span_scoring
+    from student_aware_distillation.lora_fp16 import span_cache, span_scoring
 
     return span_scoring, span_cache
 

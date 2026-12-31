@@ -3,9 +3,9 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "workflow-aware-agent-distillation"
+name = "student-aware-coding-agent-distillation"
 version = "0.1.0"
-description = "Experiments for workflow-aware distillation of interactive coding agents."
+description = "Student-aware distillation methods for interactive coding agents."
 readme = "README.md"
 requires-python = ">=3.11,<3.12"
 dependencies = [

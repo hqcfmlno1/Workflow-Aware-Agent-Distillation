@@ -22,7 +22,7 @@ def worker(method, lengths, steps, records_path=None, attention="sdpa"):
     from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
     from transformers import AutoTokenizer, BitsAndBytesConfig, Qwen3_5ForConditionalGeneration
 
-    from workflow_distillation.weighted_sft_loss import chunked_hidden_loss
+    from student_aware_distillation.weighted_sft_loss import chunked_hidden_loss
 
     output = ROOT / "outputs/training/precision_pilot" / method
     output.mkdir(parents=True, exist_ok=True)
@@ -36,7 +36,7 @@ def worker(method, lengths, steps, records_path=None, attention="sdpa"):
     started = time.monotonic()
     try:
         if attention == "t4_repeated_kv":
-            from workflow_distillation.t4_attention import register_t4_sdpa
+            from student_aware_distillation.t4_attention import register_t4_sdpa
 
             register_t4_sdpa()
         kwargs = {

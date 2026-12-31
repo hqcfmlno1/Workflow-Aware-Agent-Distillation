@@ -13,15 +13,15 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "cloud/kaggle/recovery"))
 
-from workflow_distillation.epoch_data import sha256_file  # noqa: E402
-from workflow_distillation.epoch_training import run_logged_process  # noqa: E402
-from workflow_distillation.training_checkpoints import (  # noqa: E402
+from student_aware_distillation.epoch_data import sha256_file  # noqa: E402
+from student_aware_distillation.epoch_training import run_logged_process  # noqa: E402
+from student_aware_distillation.training_checkpoints import (  # noqa: E402
     _manifest,
     add_checkpoint_arguments,
     checkpoint_arguments,
     validate_checkpoint_arguments,
 )
-from workflow_distillation.vast_continuation import bind_parent, configure_trainer  # noqa: E402
+from student_aware_distillation.vast_continuation import bind_parent, configure_trainer  # noqa: E402
 
 
 def parser():
@@ -53,8 +53,8 @@ def parser():
 
 def prepare(args):
     # This preflight runs before any model weights are allocated on a GPU.
-    import workflow_distillation.qlora_runtime as runtime
-    from workflow_distillation.training_checkpoints import CheckpointManager
+    import student_aware_distillation.qlora_runtime as runtime
+    from student_aware_distillation.training_checkpoints import CheckpointManager
 
     if "LOCAL_RANK" in os.environ:
         import torch
@@ -87,7 +87,7 @@ def prepare(args):
         stop_at_step=args.stop_at_step,
         stop_file=args.output / "STOP",
     )
-    source = ROOT / "src/workflow_distillation"
+    source = ROOT / "src/student_aware_distillation"
     identity = trainer.training_identity(
         __file__,
         model=trainer.MODEL,
@@ -139,7 +139,7 @@ def main():
     )
     if not is_parent and resume["identity"] != identity:
         raise ValueError("Resume checkpoint is neither the pinned parent nor this Vast run")
-    from workflow_distillation.epoch_training import validate_progress
+    from student_aware_distillation.epoch_training import validate_progress
 
     validate_progress(trainer.epoch_batches(len(dataset), args.seed), resume["progress"])
     report = {
