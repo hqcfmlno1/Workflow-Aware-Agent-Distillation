@@ -13,6 +13,13 @@ student turn. The protocol separates two signals:
 This design is intended to reduce exposure bias while limiting drift away from
 the strongest Phase 1 policy, Span Anchor 590.
 
+The branch includes a framework-independent reference implementation in
+[`src/workflow_distillation/student_aware_intervention.py`](../src/workflow_distillation/student_aware_intervention.py)
+with tests in
+[`tests/test_student_aware_intervention.py`](../tests/test_student_aware_intervention.py).
+It defines the intervention boundary and objective routing, but it is not yet
+wired into the historical Docker/vLLM campaign runner.
+
 ## State and proposal notation
 
 At turn `t`, let:
